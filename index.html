@@ -364,11 +364,17 @@
   .sector-card a::after { content: " →"; }
   .sector-card a:hover { color: var(--accent-deep); }
   .sector-miss { text-align: center; margin-top: 44px; color: var(--muted); font-size: .98rem; }
-  .svc { position: relative; }
-  .svc-tag { position: absolute; top: 18px; right: 18px; background: var(--accent); color: #fff; font-family: var(--font-d); font-size: .62rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; padding: 5px 9px; border-radius: var(--radius); }
-  .svc-list { list-style: none; margin: 4px 0 22px; font-size: .88rem; color: var(--ink-soft); }
-  .svc-list li { padding: 7px 0 7px 22px; border-top: 1px solid var(--line); position: relative; }
-  .svc-list li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+  /* Servicios: la rejilla dibuja las líneas con el hueco de 1px */
+  .svcs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 56px; background: var(--line); border: 1px solid var(--line); }
+  .svc { display: flex; flex-direction: column; padding: 40px 34px; background: var(--paper); transition: background .2s; }
+  .svc:hover { background: #fff; }
+  .svc h3 { font-family: var(--font-d); font-size: 1.35rem; line-height: 1.2; letter-spacing: -.02em; margin-bottom: 12px; }
+  .svc p { flex: 1; font-size: .98rem; color: var(--muted); }
+  .svc a { align-self: flex-start; margin-top: 26px; padding: 4px 0; font-family: var(--font-d); font-size: .95rem; font-weight: 500; color: var(--accent-deep); text-decoration: none; }
+  .svc a::after { content: " →"; }
+  .svc a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 939px) { .svcs { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 639px) { .svcs { grid-template-columns: 1fr; margin-top: 40px; } .svc { padding: 28px 24px; } .svc a { margin-top: 16px; } }
   .sector-miss a { color: var(--accent); text-decoration: none; font-weight: 500; }
 
   /* Integraciones */
@@ -829,53 +835,36 @@
   <div class="wrap">
     <div class="sec-num">Servicios</div>
     <h2>Que te encuentren.<br><span class="grad-text">Que te respondan.</span></h2>
-    <p class="lead">Dos servicios que se complementan: el primero trae clientes, el segundo hace que ninguno se pierda.</p>
-    <div class="sectors">
-      <div class="sector-card svc reveal">
-        <span class="svc-tag">Nuevo</span>
-        <div class="icon">✦</div>
+    <p class="lead">Seis servicios que funcionan por separado o juntos. Empieza por el que más falta te haga.</p>
+    <div class="svcs reveal">
+      <div class="svc">
+        <h3>Diseño web</h3>
+        <p>Una web clara y rápida, con tus fotos, tus precios y tu horario. Ves el diseño antes de decidir.</p>
+        <a href="#contacto">Pedir mi diseño</a>
+      </div>
+      <div class="svc">
         <h3>Visibilidad en IA</h3>
-        <p>Medimos si ChatGPT, Gemini y Perplexity recomiendan tu negocio, quién sale en tu lugar y qué cambiar para que te recomienden a ti.</p>
-        <ul class="svc-list">
-          <li>Diagnóstico gratis de lo que dice la IA de ti</li>
-          <li>Informe con tu competencia y plan de 3 meses</li>
-          <li>Medición mensual del avance</li>
-        </ul>
+        <p>Medimos si ChatGPT, Gemini y Perplexity recomiendan tu negocio, quién sale en tu lugar y qué cambiar.</p>
         <a href="/visibilidad-ia/">Ver el servicio</a>
       </div>
-      <div class="sector-card svc reveal">
-        <div class="icon">⚡</div>
-        <h3>Captación y atención automática</h3>
-        <p>Un sistema que responde al instante por WhatsApp, web y teléfono, agenda citas y hace seguimiento, también fuera de horario.</p>
-        <ul class="svc-list">
-          <li>Respuesta en segundos, 24/7</li>
-          <li>Citas, recordatorios y reseñas</li>
-          <li>Demo con tu negocio antes de decidir</li>
-        </ul>
+      <div class="svc">
+        <h3>Marketing digital y publicidad</h3>
+        <p>Campañas en Google y redes para atraer clientes de tu zona, con anuncios, textos y vídeos hechos para tu negocio.</p>
+        <a href="#contacto">Hablar de mi campaña</a>
+      </div>
+      <div class="svc">
+        <h3>CRM, reservas y citas</h3>
+        <p>Tus clientes, conversaciones y citas en un solo sitio. Reservan a cualquier hora y el sistema confirma y recuerda.</p>
+        <a href="#recepcionista">Ver un ejemplo</a>
+      </div>
+      <div class="svc">
+        <h3>Automatización de negocio</h3>
+        <p>Respuestas por WhatsApp, web y teléfono, presupuestos y seguimiento, en marcha también fuera de horario.</p>
         <a href="#sistema">Ver cómo funciona</a>
       </div>
-      <div class="sector-card svc reveal">
-        <div class="icon">🦷</div>
-        <h3>Para clínicas privadas</h3>
-        <p>Los dos servicios adaptados a clínicas: que la IA recomiende tu clínica y que cada consulta acabe en cita.</p>
-        <ul class="svc-list">
-          <li>Dental, estética, dermatología, fisioterapia…</li>
-          <li>Tratamientos, precios y agenda reales</li>
-          <li>Sin aumentar tu equipo</li>
-        </ul>
-        <a href="/clinicas-dentales/">Clínicas dentales</a>
-        <a href="/clinicas/" style="margin-top:8px">Otras clínicas privadas</a>
-      </div>
-      <div class="sector-card svc reveal">
-        <span class="svc-tag">Nuevo</span>
-        <div class="icon">◎</div>
+      <div class="svc">
         <h3>Radar de competencia</h3>
-        <p>Cada mes, qué hacen los negocios de tu zona: precios, anuncios, reseñas, redes, empleo y a quién recomienda la IA. Con tres acciones para el mes.</p>
-        <ul class="svc-list">
-          <li>Primer informe gratis en 48 h</li>
-          <li>Avisos cuando tu competencia mueve ficha</li>
-          <li>Desde 59 € al mes, sin permanencia</li>
-        </ul>
+        <p>Cada mes, qué hacen los negocios de tu zona: precios, anuncios, reseñas y redes. El primer informe es gratis.</p>
         <a href="https://radar.tunedgrowth.com/">Ver Radar</a>
       </div>
     </div>
