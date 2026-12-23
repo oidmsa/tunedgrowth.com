@@ -135,7 +135,7 @@
     .dos { display: grid; grid-template-columns: 1fr 1.15fr; gap: 90px; align-items: start; }
   }
   /* En móvil el aviso de cookies va al final: fijo tapaba la primera pregunta. Hasta decidir solo se mide sin cookies */
-  @media (max-width: 899px) { .preguntas { margin-top: 64px; } body #tg-cookies { position: static; max-width: none; border-radius: 0; box-shadow: none; } }
+  @media (max-width: 899px) { .preguntas { margin-top: 64px; } }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
 </head>
@@ -354,6 +354,6 @@
     form.querySelectorAll(".paso, .avance, button, .legal").forEach((e) => { e.hidden = true; });
   }
 </script>
-<script type="module" src="/assets/analitica.js?v=2"></script>
+<script type="module" src="/assets/analitica.js?v=3"></script>
 </body>
 </html>

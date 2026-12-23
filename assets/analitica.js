@@ -47,25 +47,33 @@ function aviso() {
   if (document.getElementById("tg-cookies")) return;
   const css = document.createElement("style");
   css.textContent = `
-  #tg-cookies{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:560px;margin:0 auto;
+  #tg-cookies{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:460px;box-sizing:border-box;
     background:#171310;color:#f3f0e9;border-radius:4px;padding:18px 20px;box-shadow:0 10px 30px rgba(0,0,0,.25);
     font:14px/1.5 Inter,-apple-system,"Segoe UI",sans-serif}
   #tg-cookies p{margin:0 0 12px;color:inherit;font-size:inherit}#tg-cookies a{color:#f3f0e9}
+  #tg-cookies .t{font-size:17px;font-weight:600;margin-bottom:4px}
   #tg-cookies [hidden]{display:none!important}
-  #tg-cookies .b{display:flex;gap:10px;flex-wrap:wrap}
+  #tg-cookies .b{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   #tg-cookies label{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;color:inherit;font:inherit;letter-spacing:0;text-transform:none}
   #tg-cookies input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:#e0420a}
-  #tg-cookies button{font:500 12px/1 "Space Grotesk",Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;
-    padding:12px 18px;border-radius:4px;cursor:pointer;border:1px solid #f3f0e9;background:#f3f0e9;color:#171310}
-  #tg-cookies .conf{background:transparent;color:#f3f0e9}
-  #tg-cookies :focus-visible{outline:2px solid #e0420a;outline-offset:2px}`;
+  #tg-cookies button{font:600 15px/1 Inter,-apple-system,"Segoe UI",sans-serif;min-height:46px;padding:0 14px;
+    border-radius:4px;cursor:pointer;border:1px solid #f3f0e9;background:#f3f0e9;color:#171310}
+  #tg-cookies .conf{grid-column:1/-1;min-height:32px;border:0;background:none;color:#f3f0e9;font-weight:400;font-size:14px;text-decoration:underline}
+  #tg-cookies .conf[aria-expanded=true]{min-height:46px;border:1px solid #f3f0e9;font-weight:600;font-size:15px;text-decoration:none}
+  #tg-cookies :focus-visible{outline:2px solid #e0420a;outline-offset:2px}
+  @media(max-width:899px){
+    #tg-cookies{transition:visibility 0s .5s;left:0;right:0;bottom:0;max-width:none;border-radius:12px 12px 0 0;padding:16px 16px calc(10px + env(safe-area-inset-bottom));font-size:13px;line-height:1.45}
+    /* No tapa el formulario mientras se escribe; vuelve con retraso para no robar el toque en "Enviar" */
+    body:has(form :is(textarea,input:not([type=radio],[type=checkbox])):focus) #tg-cookies{visibility:hidden;transition:none}
+  }`;
   document.head.appendChild(css);
   const c = leer(), d = document.createElement("div");
   d.id = "tg-cookies";
   d.setAttribute("role", "dialog");
   d.setAttribute("aria-label", "Preferencias de cookies");
-  d.innerHTML = `<p>Usamos cookies propias y de terceros (PostHog, Google y Meta) para entender cómo se usa la web, con grabación anónima de la navegación, y para medir nuestros anuncios. Sin tu permiso solo contamos visitas de forma anónima, sin cookies. <a href="/cookies.html">Más información</a></p>
-    <div class="op" hidden><label><input type="checkbox" name="analitica"><span><b>Analítica</b>: PostHog y Google Analytics</span></label>
+  d.innerHTML = `<p class="t">¿Nos dejas usar cookies?</p>
+    <p>Con las nuestras y las de PostHog, Google y Meta vemos cómo se usa la web, con grabación anónima de la navegación, y medimos y mostramos nuestros anuncios. Si rechazas, solo contamos visitas de forma anónima. <a href="/cookies.html">Más información</a></p>
+    <div class="tipos" hidden><label><input type="checkbox" name="analitica"><span><b>Analítica</b>: PostHog y Google Analytics</span></label>
     <label><input type="checkbox" name="publicidad"><span><b>Publicidad</b>: medir y mostrar nuestros anuncios en Facebook e Instagram</span></label></div>
     <div class="b"><button class="si" type="button">Aceptar</button><button class="no" type="button">Rechazar</button><button class="conf" type="button" aria-expanded="false">Configurar</button></div>`;
   const q = (s) => d.querySelector(s), a = q("[name=analitica]"), p = q("[name=publicidad]"), conf = q(".conf");
@@ -74,8 +82,8 @@ function aviso() {
   q(".si").onclick = () => cerrar(true, true);
   q(".no").onclick = () => cerrar(false, false);
   conf.onclick = () => {
-    if (!q(".op").hidden) return cerrar(a.checked, p.checked);
-    q(".op").hidden = false; conf.textContent = "Guardar"; conf.setAttribute("aria-expanded", "true"); a.focus();
+    if (!q(".tipos").hidden) return cerrar(a.checked, p.checked);
+    q(".tipos").hidden = false; conf.textContent = "Guardar"; conf.setAttribute("aria-expanded", "true"); a.focus();
   };
   document.body.appendChild(d);
 }
