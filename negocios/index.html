@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Web gratuita para tu negocio en Madrid | Tuned Growth</title>
-<meta name="description" content="Diseñamos la web de tu negocio gratis. La ves antes de decidir y, si te la quedas, son 69 €/mes + IVA. Hasta el 6 de enero.">
+<meta name="description" content="Diseñamos la web de tu negocio gratis. La ves antes de decidir y, si te la quedas, son 69 €/mes + IVA, o 99 €/mes + IVA con agente IA. Hasta el 6 de enero.">
 <!-- Adaptación de /peluquerias/. Usa sus mismos eventos de GTM; la URL distingue la página. Página de campaña con fecha de cierre: fuera de buscadores y del sitemap -->
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://tunedgrowth.com/negocios/">
@@ -18,6 +18,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+  // Los anuncios del agente llevan utm_campaign=navidad-agente: esa visita ve primero la web con agente
+  document.documentElement.dataset.plan = new URLSearchParams(location.search).get("utm_campaign") === "navidad-agente" ? "agente" : "basica";
+</script>
 <style>
   :root { --papel: #f3f0e9; --tinta: #171310; --suave: #5f564d; --linea: #d3cbbd; --naranja: #c8452b; --naranja-osc: #a93720; --noche: #140d0a; --t: "Bricolage Grotesque", sans-serif; }
   * { box-sizing: border-box; margin: 0; }
@@ -87,6 +91,22 @@
   .trampa { position: absolute; left: -9999px; }
 
   /* Ejemplo */
+  form > .elegida { margin-top: 16px; }
+  /* Solo se ve el texto del plan elegido */
+  html:not([data-plan=agente]) .con-agente, html[data-plan=agente] .sin-agente { display: none; }
+
+  .agente { background: var(--noche); color: #fff; }
+  .agente p { color: #e9d9cb; margin-top: 14px; max-width: 34em; }
+  .chat { background: var(--papel); color: var(--tinta); border-radius: 14px; padding: 20px; margin-top: 36px; }
+  .chat figcaption { font: 700 1.05rem/1.2 var(--t); padding-bottom: 14px; border-bottom: 1px solid var(--linea); display: flex; justify-content: space-between; gap: 12px; }
+  .chat figcaption span { font: 400 .95rem/1.2 Inter, sans-serif; color: var(--suave); }
+  .chat ul { list-style: none; padding: 0; display: grid; gap: 10px; margin-top: 16px; }
+  .chat li { max-width: 84%; padding: 11px 15px; border-radius: 14px; font-size: 1rem; line-height: 1.45; }
+  .chat .cliente { justify-self: end; background: #235347; color: #fff; }
+  .chat .web { justify-self: start; background: #fff; }
+  .chat .hecha { max-width: none; background: #dcebe3; margin-top: 4px; }
+  .chat .hecha b { display: block; }
+
   .ejemplo .cab { max-width: 34em; }
   .cab p { color: var(--suave); margin-top: 14px; }
   .moviles { display: grid; grid-auto-flow: column; grid-auto-columns: min(74vw, 270px); gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 36px -22px 0; padding: 0 22px 14px; }
@@ -103,10 +123,16 @@
   .pasos h3 { font-size: 1.42rem; margin-bottom: 7px; }
 
   /* Precio y preguntas */
-  .precio .cifra { font: 800 clamp(3.6rem, 15vw, 6.2rem)/1 var(--t); letter-spacing: -.05em; margin: 20px 0 6px; }
-  .precio .cifra small { font-size: .32em; letter-spacing: -.02em; margin-left: .3em; }
-  .precio ul { list-style: none; padding: 0; margin-top: 26px; border-top: 1px solid var(--linea); }
-  .precio li { padding: 14px 0; border-bottom: 1px solid var(--linea); }
+  .planes { display: grid; gap: 18px; margin-top: 38px; }
+  .plan { display: flex; flex-direction: column; align-items: flex-start; background: #fff; border: 1px solid var(--linea); border-radius: 14px; padding: 26px 22px 24px; }
+  .plan h3 { font-size: 1.55rem; }
+  .plan .cifra { font: 800 clamp(3.2rem, 13vw, 4.6rem)/1 var(--t); letter-spacing: -.05em; margin: 18px 0 0; }
+  .plan .cifra small { font-size: .32em; letter-spacing: -.02em; margin-left: .3em; }
+  .plan ul { list-style: none; padding: 0; margin: 22px 0 24px; width: 100%; border-top: 1px solid var(--linea); }
+  .plan li { padding: 13px 0; border-bottom: 1px solid var(--linea); }
+  .plan .boton { width: 100%; margin-top: auto; }
+  .precio .cuando { color: var(--suave); margin-top: 18px; }
+  .preguntas { margin-top: clamp(56px, 8vw, 88px); }
   details { border-bottom: 1px solid var(--linea); }
   details:first-of-type { border-top: 1px solid var(--linea); margin-top: 26px; }
   summary { cursor: pointer; font-weight: 600; font-size: 1.08rem; padding: 18px 34px 18px 0; position: relative; list-style: none; }
@@ -132,7 +158,14 @@
     .moviles { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 270px)); justify-content: space-between; overflow: visible; margin-inline: 0; padding-inline: 0; }
     .pasos ol { grid-template-columns: repeat(3, 1fr); gap: 44px; }
     .pasos li { grid-template-columns: 1fr; gap: 18px; align-content: start; }
-    .dos { display: grid; grid-template-columns: 1fr 1.15fr; gap: 90px; align-items: start; }
+    .planes { grid-template-columns: 1fr 1fr; gap: 24px; }
+    .plan { padding: 34px 32px 32px; }
+    .preguntas { display: grid; grid-template-columns: 1fr 1.6fr; column-gap: 60px; }
+    .preguntas details:first-of-type { margin-top: 0; }
+    .preguntas h2 { grid-row: 1 / 9; }
+    .preguntas details { grid-column: 2; }
+    .agente .ancho { display: grid; grid-template-columns: 1fr 440px; gap: 80px; align-items: center; }
+    .chat { margin-top: 0; padding: 26px; }
   }
   /* En móvil el aviso de cookies va al final: fijo tapaba la primera pregunta. Hasta decidir solo se mide sin cookies */
   @media (max-width: 899px) { .preguntas { margin-top: 64px; } }
@@ -146,8 +179,9 @@
   <div class="ancho">
     <a class="marca" href="/"><span>TG</span>Tuned Growth</a>
     <div class="texto">
-      <h1>Tu negocio cierra. Tu&nbsp;web,&nbsp;no.</h1>
-      <p class="oferta"><b>Promoción de Navidad:</b> diseñamos la web de tu negocio gratis. La ves antes de decidir y, si te la quedas, son <b>69&nbsp;€/mes&nbsp;+&nbsp;IVA</b>.</p>
+      <h1><span class="sin-agente">Tu negocio cierra. Tu&nbsp;web,&nbsp;no.</span><span class="con-agente">Tu web atiende las&nbsp;24&nbsp;horas.</span></h1>
+      <p class="oferta sin-agente"><b>Promoción de Navidad:</b> diseñamos la web de tu negocio gratis. La ves antes de decidir y, si te la quedas, son <b>69&nbsp;€/mes&nbsp;+&nbsp;IVA</b>.</p>
+      <p class="oferta con-agente"><b>Promoción de Navidad:</b> diseñamos gratis tu web con agente IA. Responde a tus clientes y les deja hecha la reserva cuando tú no puedes. La ves antes de decidir y, si te la quedas, son <b>99&nbsp;€/mes&nbsp;+&nbsp;IVA</b>.</p>
     </div>
     <div class="zona-form" id="pedir">
       <form action="/api/contacto" method="POST" novalidate>
@@ -197,6 +231,7 @@
         <button class="boton" type="submit">Quiero ver mi web</button>
         <p class="legal">Al enviar, aceptas que Tuned Growth te contacte por teléfono o WhatsApp sobre tu web. <a href="/privacidad.html">Política de privacidad</a>.</p>
         <p class="error" id="fallo" role="alert" hidden>No se ha podido enviar. Inténtalo otra vez o <a href="https://wa.me/34635781624?text=Hola%2C%20quiero%20la%20web%20gratuita%20para%20mi%20negocio">escríbenos por WhatsApp</a>.</p>
+        <p class="elegida"><span class="sin-agente">Has elegido la web por 69 €/mes + IVA.</span><span class="con-agente">Has elegido la web con agente IA por 99 €/mes + IVA.</span> <a href="#precio">Cambiar</a></p>
         <p id="plazo">Para negocios locales de Madrid, hasta el 6 de enero.</p>
       </form>
       <div class="hecho" tabindex="-1" hidden>
@@ -223,6 +258,25 @@
     </div>
   </section>
 
+  <section class="seccion agente">
+    <div class="ancho">
+      <div>
+        <h2>Si te preguntan, tu web responde</h2>
+        <p>La web con agente IA contesta a tus clientes con tus precios, tus servicios y tu horario. Y les deja hecha la reserva.</p>
+        <p>Mientras trabajas, mientras cenas o cuando ya has cerrado.</p>
+      </div>
+      <figure class="chat">
+        <figcaption>Flores Olmo <span>23:40</span></figcaption>
+        <ul>
+          <li class="cliente">Hola, ¿tenéis ramos para mañana?</li>
+          <li class="web">¡Hola! Sí. El ramo de temporada cuesta 25 €. ¿Te lo preparo para las 18:00?</li>
+          <li class="cliente">Sí, por favor</li>
+          <li class="hecha"><b>Reserva hecha</b>Ramo de temporada, mañana a las 18:00</li>
+        </ul>
+      </figure>
+    </div>
+  </section>
+
   <section class="seccion pasos">
     <div class="ancho">
       <h2>Cómo funciona</h2>
@@ -234,21 +288,36 @@
     </div>
   </section>
 
-  <section class="seccion precio">
-    <div class="ancho dos">
-      <div>
-        <h2>El diseño es gratis. Después, una cuota fija.</h2>
-        <p class="cifra">69 €<small>/mes + IVA</small></p>
-        <p>Empieza cuando tu web se publica.</p>
-        <ul>
-          <li>Tu web publicada y funcionando</li>
-          <li>Reservas online</li>
-          <li>Cambios de precios, fotos y horarios</li>
-        </ul>
+  <section class="seccion precio" id="precio">
+    <div class="ancho">
+      <h2>El diseño es gratis. Después, una cuota fija.</h2>
+      <div class="planes">
+        <div class="plan">
+          <h3>Web</h3>
+          <p class="cifra">69 €<small>/mes + IVA</small></p>
+          <ul>
+            <li>Tu web publicada y funcionando</li>
+            <li>Reservas online</li>
+            <li>Cambios de precios, fotos y horarios</li>
+          </ul>
+          <a class="boton" href="#pedir" data-elige="basica">Quiero la web</a>
+        </div>
+        <div class="plan">
+          <h3>Web con agente IA</h3>
+          <p class="cifra">99 €<small>/mes + IVA</small></p>
+          <ul>
+            <li>Todo lo de la web</li>
+            <li>Responde a tus clientes las 24 horas</li>
+            <li>Les deja hecha la reserva</li>
+          </ul>
+          <a class="boton" href="#pedir" data-elige="agente">Quiero la web con agente</a>
+        </div>
       </div>
+      <p class="cuando">La cuota empieza cuando tu web se publica.</p>
       <div class="preguntas">
         <h2>Preguntas</h2>
         <details><summary>¿Por qué el diseño es gratis?</summary><p>Porque ganamos con la cuota mensual. Si la web no te convence, no te la quedas y nosotros no cobramos. Por eso la hacemos bien desde el principio.</p></details>
+        <details><summary>¿Qué hace el agente IA?</summary><p>Contesta en tu web a las preguntas de tus clientes con la información que nos das: servicios, precios y horario. Si quieren reservar, les deja hecha la reserva.</p></details>
         <details><summary>¿Tengo que pagar algo por adelantado?</summary><p>No. Ni tarjeta ni señal. La primera cuota llega cuando apruebas la web y la publicamos.</p></details>
         <details><summary>Ya tengo Instagram. ¿Necesito una web?</summary><p>Instagram enseña tus trabajos a quien ya te sigue. La web responde a quien busca un negocio como el tuyo en Google: dónde estás, cuánto cuesta y cuándo abres.</p></details>
         <details><summary>¿Y si ya tengo una web?</summary><p>También puedes pedirla. Ponla en el formulario y te enseñamos cómo quedaría la nueva.</p></details>
@@ -259,7 +328,7 @@
   <section class="seccion cierre">
     <div class="ancho">
       <h2>Mira cómo quedaría la tuya</h2>
-      <p>Diseño gratis para negocios locales de Madrid. Después, 69 €/mes + IVA si te la quedas.</p>
+      <p>Diseño gratis para negocios locales de Madrid. Después, <span class="sin-agente">69 €/mes + IVA</span><span class="con-agente">99 €/mes + IVA con agente IA</span> si te la quedas.</p>
       <a class="boton" href="#pedir">Pedir mi web</a>
       <a class="wa" href="https://wa.me/34635781624?text=Hola%2C%20quiero%20la%20web%20gratuita%20para%20mi%20negocio">O escríbenos por WhatsApp</a>
     </div>
@@ -285,6 +354,19 @@
     mal ? i.setAttribute("aria-describedby", id) : i.removeAttribute("aria-describedby");
     return mal;
   }
+  // El plan elegido cambia los textos, el asunto del aviso y el mensaje de WhatsApp
+  const raiz = document.documentElement;
+  function elegir(plan) {
+    const agente = plan === "agente";
+    raiz.dataset.plan = plan;
+    form._subject.value = `Navidad negocios locales: petición de web ${agente ? "CON AGENTE (99 €/mes)" : "básica (69 €/mes)"}`;
+    document.querySelectorAll('a[href^="https://wa.me/"]').forEach((a) => {
+      a.href = "https://wa.me/34635781624?text=" + encodeURIComponent(`Hola, quiero la web gratuita ${agente ? "con agente IA " : ""}para mi negocio`);
+    });
+  }
+  elegir(raiz.dataset.plan);
+  document.querySelectorAll("[data-elige]").forEach((a) => a.addEventListener("click", () => elegir(a.dataset.elige)));
+  if (raiz.dataset.plan === "agente") document.querySelector(".ejemplo").before(document.querySelector(".agente"));
   const obligatorios = [...form.querySelectorAll("[required]")];
 
   // Preguntas de una en una
