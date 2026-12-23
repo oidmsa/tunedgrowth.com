@@ -135,7 +135,8 @@
     .pasos li { grid-template-columns: 1fr; gap: 18px; align-content: start; }
     .dos { display: grid; grid-template-columns: 1fr 1.15fr; gap: 90px; align-items: start; }
   }
-  @media (max-width: 899px) { .preguntas { margin-top: 64px; } }
+  /* En móvil el aviso de cookies va al final: fijo tapaba la primera pregunta. Hasta decidir solo se mide sin cookies */
+  @media (max-width: 899px) { .preguntas { margin-top: 64px; } body #tg-cookies { position: static; max-width: none; border-radius: 0; box-shadow: none; } }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
 </head>
