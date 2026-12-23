@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web gratuita para tu peluquería en Madrid | Tuned Growth</title>
+<meta name="description" content="Diseñamos la web de tu peluquería gratis. La ves antes de decidir y, si te la quedas, son 69 €/mes + IVA. Hasta el 6 de enero.">
+<!-- Página de campaña con fecha de cierre: fuera de buscadores y del sitemap -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://tunedgrowth.com/peluquerias/">
+<meta property="og:title" content="Tu peluquería cierra. Tu web, no.">
+<meta property="og:description" content="Promoción de Navidad: diseñamos la web de tu peluquería gratis. Después, 69 €/mes + IVA.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tunedgrowth.com/peluquerias/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preload" as="image" href="img/fachada.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --papel: #f3f0e9; --tinta: #171310; --suave: #5f564d; --linea: #d3cbbd; --naranja: #c8452b; --naranja-osc: #a93720; --noche: #140d0a; --t: "Bricolage Grotesque", sans-serif; }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { font: 400 1.0625rem/1.55 Inter, -apple-system, "Segoe UI", sans-serif; color: var(--tinta); background: var(--papel); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--t); font-weight: 800; letter-spacing: -.03em; line-height: 1.04; text-wrap: balance; }
+  h2 { font-size: clamp(2rem, 5.4vw, 3.1rem); }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--naranja); outline-offset: 3px; }
+  .ancho { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+  .seccion { padding: clamp(64px, 10vw, 112px) 0; }
+
+  /* Portada: la fachada del anuncio y el formulario */
+  .portada { position: relative; color: #fff; background: var(--noche); overflow: hidden; }
+  .portada > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; opacity: .9; }
+  .portada::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#140d0ab3, #140d0a80 14%, #140d0a99 40%, #140d0a 88%); }
+  .portada .ancho { position: relative; z-index: 1; padding-top: 22px; padding-bottom: 44px; }
+  .marca { display: inline-flex; align-items: center; gap: 11px; font: 700 1.05rem/1 var(--t); text-decoration: none; }
+  .marca span { width: 36px; height: 36px; border-radius: 7px; background: #fff; color: var(--tinta); display: grid; place-items: center; font-size: .95rem; }
+  h1 { font-size: clamp(2.9rem, 12.4vw, 5.6rem); margin: 30px 0 14px; }
+  .portada p.oferta { font-size: 1.16rem; line-height: 1.5; max-width: 33em; color: #f6e8dc; }
+  .portada p.oferta b { color: #fff; font-weight: 600; }
+  form, .hecho { background: var(--papel); color: var(--tinta); border-radius: 14px; padding: 22px 20px 20px; margin-top: 22px; }
+  form h2, .hecho h2 { font-size: 1.62rem; }
+  form > p { color: var(--suave); font-size: .97rem; margin-top: 6px; }
+  .campo { margin-top: 13px; }
+  label { display: block; font-weight: 600; font-size: .95rem; margin-bottom: 6px; }
+  label small { font-weight: 400; font-size: .9rem; color: var(--suave); }
+  input { width: 100%; height: 52px; border: 1px solid #a89d8f; border-radius: 8px; background: #fff; padding: 0 14px; font: inherit; color: inherit; }
+  input:focus-visible { outline-offset: 0; }
+  input[aria-invalid=true] { border-color: #b3261e; box-shadow: 0 0 0 1px #b3261e; }
+  .error { color: #a3211a; font-size: .92rem; margin-top: 6px; }
+  .boton { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; border: 0; border-radius: 8px; background: var(--naranja); color: #fff; font: 700 1.14rem/1.2 var(--t); padding: 12px 28px; cursor: pointer; text-decoration: none; transition: background .15s; }
+  .boton:hover { background: var(--naranja-osc); }
+  .boton[disabled] { opacity: .65; cursor: progress; }
+  form .boton { width: 100%; margin-top: 20px; }
+  .legal { font-size: .86rem !important; line-height: 1.45; margin-top: 12px !important; }
+  [hidden] { display: none !important; }
+  /* Preguntas de una en una (sin JavaScript se ven todas seguidas) */
+  form { scroll-margin-top: 12px; }
+  fieldset { border: 0; padding: 0; min-width: 0; }
+  fieldset + fieldset { margin-top: 26px; }
+  .por-pasos fieldset { margin-top: 0; }
+  legend { font: 800 1.62rem/1.08 var(--t); letter-spacing: -.03em; padding: 0; text-wrap: balance; }
+  .avance { display: flex; align-items: center; gap: 12px; min-height: 44px; margin: -8px 0 8px; font-size: .9rem; color: var(--suave); }
+  .barra { flex: 1; height: 6px; border-radius: 3px; background: #ddd5c8; overflow: hidden; }
+  .barra i { display: block; height: 100%; border-radius: 3px; background: var(--naranja); transition: width .3s ease-out; }
+  .atras { width: 44px; height: 44px; margin-left: -10px; border: 0; border-radius: 8px; background: none; color: var(--tinta); font: 400 1.45rem/1 Inter, sans-serif; cursor: pointer; }
+  .ops { display: grid; gap: 10px; margin-top: 16px; }
+  .op { position: relative; margin: 0; font-size: 1.04rem; cursor: pointer; }
+  .op input { position: absolute; opacity: 0; inset: 0; height: 100%; cursor: pointer; }
+  .op span { display: flex; align-items: center; min-height: 56px; padding: 10px 16px; border: 1px solid #a89d8f; border-radius: 8px; background: #fff; }
+  .op:hover span { border-color: var(--tinta); }
+  .op input:checked + span { border-color: var(--naranja); box-shadow: inset 0 0 0 1px var(--naranja); background: #fbe9e3; }
+  .op input:focus-visible + span { outline: 3px solid var(--naranja); outline-offset: 2px; }
+  .fuera { margin-top: 14px; font-weight: 500; }
+  .previa { position: relative; margin-top: 14px; height: 168px; border-radius: 12px; overflow: hidden; color: #fff; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 16px; }
+  .previa img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .previa::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#140d0a26, #140d0ad9 82%); }
+  .previa > :not(img) { position: relative; z-index: 1; max-width: 100%; }
+  .previa b { font: 600 1.75rem/1.1 Georgia, serif; overflow-wrap: anywhere; }
+  .previa span { font-size: .92rem; margin-top: 3px; }
+  .previa em { font: 600 .88rem/1 Inter, sans-serif; background: #fff; color: var(--tinta); border-radius: 5px; padding: 10px 14px; margin-top: 12px; }
+  form > .nota, .nota { font-size: .88rem; color: var(--suave); margin-top: 8px; }
+  form > #plazo { font-size: .9rem; margin-top: 14px; }
+  .trampa { position: absolute; left: -9999px; }
+
+  /* Ejemplo */
+  .ejemplo .cab { max-width: 34em; }
+  .cab p { color: var(--suave); margin-top: 14px; }
+  .moviles { display: grid; grid-auto-flow: column; grid-auto-columns: min(74vw, 270px); gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 36px -22px 0; padding: 0 22px 14px; }
+  .moviles figure { scroll-snap-align: center; }
+  .moviles img { width: 100%; border-radius: 34px; border: 8px solid #100e0d; background: #100e0d; }
+  figcaption { margin-top: 14px; font-weight: 600; }
+  figcaption span { display: block; font-weight: 400; color: var(--suave); }
+  .aviso { font-size: .9rem; color: var(--suave); margin-top: 22px; }
+
+  /* Pasos */
+  .pasos { background: var(--naranja); color: #fff; }
+  .pasos ol { list-style: none; padding: 0; margin-top: 38px; display: grid; gap: 30px; counter-reset: p; }
+  .pasos li { counter-increment: p; display: grid; grid-template-columns: 58px 1fr; }
+  .pasos li::before { content: counter(p); font: 800 2.9rem/.9 var(--t); }
+  .pasos h3 { font-size: 1.42rem; margin-bottom: 7px; }
+
+  /* Precio y preguntas */
+  .precio .cifra { font: 800 clamp(3.6rem, 15vw, 6.2rem)/1 var(--t); letter-spacing: -.05em; margin: 20px 0 6px; }
+  .precio .cifra small { font-size: .32em; letter-spacing: -.02em; margin-left: .3em; }
+  .precio ul { list-style: none; padding: 0; margin-top: 26px; border-top: 1px solid var(--linea); }
+  .precio li { padding: 14px 0; border-bottom: 1px solid var(--linea); }
+  details { border-bottom: 1px solid var(--linea); }
+  details:first-of-type { border-top: 1px solid var(--linea); margin-top: 26px; }
+  summary { cursor: pointer; font-weight: 600; font-size: 1.08rem; padding: 18px 34px 18px 0; position: relative; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: 4px; top: 12px; font: 400 1.7rem/1.2 Inter; color: var(--naranja); }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--suave); padding: 0 24px 20px 0; max-width: 60ch; }
+
+  .cierre { background: var(--noche); color: #fff; text-align: center; }
+  .cierre p { color: #e9d9cb; margin: 16px auto 28px; max-width: 32em; }
+  .cierre .wa { display: block; margin-top: 20px; }
+  footer { background: var(--noche); color: #c4b5a8; font-size: .9rem; border-top: 1px solid #3a2c25; padding: 26px 0 34px; }
+  footer .ancho { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; }
+
+  @media (min-width: 900px) {
+    .portada > img { object-position: 50% 36%; }
+    .portada::after { background: linear-gradient(90deg, #140d0ae0, #140d0a8c 48%, #140d0a40); }
+    .portada .ancho { min-height: min(100vh, 860px); padding-top: 30px; padding-bottom: 70px; display: grid; grid-template-columns: 1.15fr 420px; grid-template-rows: auto 1fr; column-gap: 72px; }
+    .marca { grid-column: 1 / -1; justify-self: start; }
+    .texto, .zona-form { align-self: center; }
+    h1 { margin-top: 0; }
+    form, .hecho { margin-top: 0; padding: 30px; }
+    .moviles { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 270px)); justify-content: space-between; overflow: visible; margin-inline: 0; padding-inline: 0; }
+    .pasos ol { grid-template-columns: repeat(3, 1fr); gap: 44px; }
+    .pasos li { grid-template-columns: 1fr; gap: 18px; align-content: start; }
+    .dos { display: grid; grid-template-columns: 1fr 1.15fr; gap: 90px; align-items: start; }
+  }
+  @media (max-width: 899px) { .preguntas { margin-top: 64px; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="portada">
+  <img src="img/fachada.webp" alt="" width="1080" height="1963" fetchpriority="high">
+  <div class="ancho">
+    <a class="marca" href="/"><span>TG</span>Tuned Growth</a>
+    <div class="texto">
+      <h1>Tu peluquería cierra. Tu&nbsp;web,&nbsp;no.</h1>
+      <p class="oferta"><b>Promoción de Navidad:</b> diseñamos la web de tu peluquería gratis. La ves antes de decidir y, si te la quedas, son <b>69&nbsp;€/mes&nbsp;+&nbsp;IVA</b>.</p>
+    </div>
+    <div class="zona-form" id="pedir">
+      <form action="/api/contacto" method="POST" novalidate>
+        <div class="avance" hidden><button type="button" class="atras" aria-label="Volver a la pregunta anterior" hidden>←</button><div class="barra"><i></i></div><span aria-live="polite"></span></div>
+        <fieldset class="paso">
+          <legend>¿Cómo es tu web ahora?</legend>
+          <div class="ops">
+            <label class="op"><input type="radio" name="situacion" value="No tengo web"><span>No tengo web</span></label>
+            <label class="op"><input type="radio" name="situacion" value="Solo Instagram"><span>Solo Instagram</span></label>
+            <label class="op"><input type="radio" name="situacion" value="Tengo una, pero está antigua"><span>Tengo una, pero está antigua</span></label>
+            <label class="op"><input type="radio" name="situacion" value="Tengo una y funciona bien"><span>Tengo una y funciona bien</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="paso">
+          <legend>¿Para quién es la web?</legend>
+          <div class="ops">
+            <label class="op"><input type="radio" name="perfil" value="Mi peluquería"><span>Mi peluquería</span></label>
+            <label class="op"><input type="radio" name="perfil" value="Trabajo por mi cuenta en un salón"><span>Trabajo por mi cuenta en un salón</span></label>
+            <label class="op"><input type="radio" name="perfil" value="Voy a abrir pronto"><span>Voy a abrir pronto</span></label>
+            <label class="op"><input type="radio" name="perfil" value="Busco peluquería para mí" data-fuera><span>Busco peluquería para mí</span></label>
+          </div>
+          <p class="fuera" role="status" hidden>Esta página es para quien tiene una peluquería o va a abrirla. Aquí no se piden citas.</p>
+        </fieldset>
+        <fieldset class="paso">
+          <legend>¿Qué quieres que se vea primero?</legend>
+          <div class="ops">
+            <label class="op"><input type="radio" name="destacar" value="Fotos de mis trabajos"><span>Fotos de mis trabajos</span></label>
+            <label class="op"><input type="radio" name="destacar" value="Mis servicios y precios"><span>Mis servicios y precios</span></label>
+            <label class="op"><input type="radio" name="destacar" value="Reservar cita online"><span>Reservar cita online</span></label>
+            <label class="op"><input type="radio" name="destacar" value="Las opiniones de mis clientas"><span>Las opiniones de mis clientas</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="paso">
+          <legend>¿Cómo se llama tu peluquería?</legend>
+          <div class="campo"><label for="negocio">Nombre y barrio</label><input id="negocio" name="negocio" autocomplete="organization" maxlength="200" placeholder="Peluquería Carmen, Chamberí" required data-falta="Escribe el nombre de tu peluquería."></div>
+          <div class="previa" aria-hidden="true" hidden><img src="img/salon.webp" alt="" width="640" height="600" loading="lazy"><b></b><span></span><em></em></div>
+          <p class="nota" hidden>Una idea rápida. La tuya llevará tus fotos.</p>
+        </fieldset>
+        <fieldset class="paso">
+          <legend>¿A quién se la enseñamos?</legend>
+          <div class="campo"><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" autocomplete="name" maxlength="120" required data-falta="Escribe tu nombre."></div>
+          <div class="campo"><label for="telefono">WhatsApp</label><input id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required data-falta="Escribe un teléfono de 9 cifras."></div>
+          <div class="campo"><label for="web">Instagram o web <small>(si tienes)</small></label><input id="web" name="web" maxlength="200" autocapitalize="none" autocorrect="off"></div>
+        </fieldset>
+        <input type="hidden" name="_subject" value="Navidad peluquerías: petición de web">
+        <input class="trampa" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="boton" type="submit">Quiero ver mi web</button>
+        <p class="legal">Al enviar, aceptas que Tuned Growth te contacte por teléfono o WhatsApp sobre tu web. <a href="/privacidad.html">Política de privacidad</a>.</p>
+        <p class="error" id="fallo" role="alert" hidden>No se ha podido enviar. Inténtalo otra vez o <a href="https://wa.me/34635781624?text=Hola%2C%20quiero%20la%20web%20gratuita%20para%20mi%20peluquer%C3%ADa">escríbenos por WhatsApp</a>.</p>
+        <p id="plazo">Para peluquerías de Madrid, hasta el 6 de enero.</p>
+      </form>
+      <div class="hecho" tabindex="-1" hidden>
+        <h2>Recibido, <span id="quien"></span></h2>
+        <p style="margin-top:12px">Te escribimos por WhatsApp en menos de un día laborable para preparar tu web.</p>
+        <p style="margin-top:12px">Para adelantar, ten a mano tres o cuatro fotos de tus trabajos y tu lista de precios.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="seccion ejemplo">
+    <div class="ancho">
+      <div class="cab">
+        <h2>Así la ve quien te busca a las once de la noche</h2>
+        <p>Una web hecha para el móvil, con lo que una clienta quiere saber antes de pedir cita.</p>
+      </div>
+      <div class="moviles" tabindex="0" role="group" aria-label="Pantallas de ejemplo">
+        <figure><img src="img/portada.webp" width="664" height="1364" loading="lazy" alt="Portada de una web de peluquería con una foto del salón y el botón Reservar cita"><figcaption>Tu salón y tus trabajos<span>Con tus propias fotos</span></figcaption></figure>
+        <figure><img src="img/precios.webp" width="664" height="1364" loading="lazy" alt="Lista de servicios de la web con duración y precio"><figcaption>Tus servicios y precios<span>Sin tener que preguntarte</span></figcaption></figure>
+        <figure><img src="img/cita.webp" width="664" height="1364" loading="lazy" alt="Pantalla de cita confirmada, reservada a las 23:04"><figcaption>Citas a cualquier hora<span>También cuando has cerrado</span></figcaption></figure>
+      </div>
+      <p class="aviso">Ejemplo de una peluquería inventada. Imágenes creadas con IA.</p>
+    </div>
+  </section>
+
+  <section class="seccion pasos">
+    <div class="ancho">
+      <h2>Cómo funciona</h2>
+      <ol>
+        <li><div><h3>Respondes cinco preguntas</h3><p>Te escribimos por WhatsApp y nos mandas tus fotos, tus precios y tu horario.</p></div></li>
+        <li><div><h3>Ves tu web</h3><p>Te enseñamos el diseño de tu web, con tu nombre y tus fotos. No pagas nada por verla.</p></div></li>
+        <li><div><h3>Decides</h3><p>Si te la quedas, la publicamos y empieza la cuota mensual. Si no, no pagas nada.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="seccion precio">
+    <div class="ancho dos">
+      <div>
+        <h2>El diseño es gratis. Después, una cuota fija.</h2>
+        <p class="cifra">69 €<small>/mes + IVA</small></p>
+        <p>Empieza cuando tu web se publica.</p>
+        <ul>
+          <li>Tu web publicada y funcionando</li>
+          <li>Reserva de citas online</li>
+          <li>Cambios de precios, fotos y horarios</li>
+        </ul>
+      </div>
+      <div class="preguntas">
+        <h2>Preguntas</h2>
+        <details><summary>¿Por qué el diseño es gratis?</summary><p>Porque ganamos con la cuota mensual. Si la web no te convence, no te la quedas y nosotros no cobramos. Por eso la hacemos bien desde el principio.</p></details>
+        <details><summary>¿Tengo que pagar algo por adelantado?</summary><p>No. Ni tarjeta ni señal. La primera cuota llega cuando apruebas la web y la publicamos.</p></details>
+        <details><summary>Ya tengo Instagram. ¿Necesito una web?</summary><p>Instagram enseña tus trabajos a quien ya te sigue. La web responde a quien busca tu peluquería en Google: dónde estás, cuánto cuesta y qué horas tienes libres.</p></details>
+        <details><summary>¿Y si ya tengo una web?</summary><p>También puedes pedirla. Ponla en el formulario y te enseñamos cómo quedaría la nueva.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion cierre">
+    <div class="ancho">
+      <h2>Mira cómo quedaría la tuya</h2>
+      <p>Diseño gratis para peluquerías de Madrid. Después, 69 €/mes + IVA si te la quedas.</p>
+      <a class="boton" href="#pedir">Pedir mi web</a>
+      <a class="wa" href="https://wa.me/34635781624?text=Hola%2C%20quiero%20la%20web%20gratuita%20para%20mi%20peluquer%C3%ADa">O escríbenos por WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="ancho">
+    <span>© 2026 Tuned Growth · Madrid</span>
+    <span><a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="/cookies.html">Cookies</a></span>
+  </div>
+</footer>
+
+<script>
+  const form = document.querySelector("form"), hecho = document.querySelector(".hecho"), fallo = document.getElementById("fallo");
+  const cumple = (i) => i.type === "tel" ? i.value.replace(/\D/g, "").length >= 9 : i.value.trim() !== "";
+  function marcar(i) {
+    const mal = !cumple(i), id = i.id + "-error";
+    let e = document.getElementById(id);
+    if (mal && !e) { e = document.createElement("p"); e.className = "error"; e.id = id; e.textContent = i.dataset.falta; i.after(e); }
+    if (!mal && e) e.remove();
+    i.setAttribute("aria-invalid", mal);
+    mal ? i.setAttribute("aria-describedby", id) : i.removeAttribute("aria-describedby");
+    return mal;
+  }
+  const obligatorios = [...form.querySelectorAll("[required]")];
+
+  // Preguntas de una en una
+  const pasos = [...form.querySelectorAll(".paso")], enviar = form.querySelector("button[type=submit]"), avance = form.querySelector(".avance");
+  const legal = form.querySelector(".legal"), atras = form.querySelector(".atras"), fuera = form.querySelector(".fuera");
+  let paso = 0;
+  const elegido = (p) => p.querySelector("input:checked");
+  const esFuera = () => !!form.querySelector("[data-fuera]:checked");
+  function pintar() {
+    const ultimo = paso === pasos.length - 1, preguntas = pasos[paso].querySelector(".ops");
+    pasos.forEach((p, n) => { p.hidden = n !== paso; });
+    avance.hidden = false; atras.hidden = paso === 0; legal.hidden = !ultimo; fallo.hidden = true;
+    fuera.hidden = !(paso === 1 && esFuera());
+    avance.querySelector("i").style.width = `${(paso + 1) / pasos.length * 100}%`;
+    avance.querySelector("span").textContent = `${paso + 1} de ${pasos.length}`;
+    enviar.textContent = ultimo ? "Quiero ver mi web" : "Siguiente";
+    // Al tocar una respuesta se avanza solo; el botón queda para teclado y para volver atrás
+    enviar.hidden = !!preguntas && (!elegido(pasos[paso]) || !fuera.hidden);
+  }
+  function ir(n) {
+    paso = n; pintar();
+    window.posthog?.capture("peluqueria_paso", { paso: n + 1 });
+    const foco = pasos[n].querySelector("input:checked, input");
+    foco.focus({ preventScroll: true });
+    // En el móvil, los pasos de escribir suben arriba para que no los tape el teclado
+    if (form.getBoundingClientRect().top < 0 || (n > 2 && innerWidth < 900)) form.scrollIntoView({ block: "start" });
+  }
+  form.classList.add("por-pasos"); pintar();
+  atras.addEventListener("click", () => ir(paso - 1));
+  form.querySelectorAll(".op").forEach((op) => {
+    op.addEventListener("change", pintar);
+    // detail > 0: toque o ratón. Con las flechas del teclado se elige sin saltar de pregunta
+    op.addEventListener("click", (ev) => {
+      if (ev.target.matches("input") && ev.detail > 0) { const de = paso; setTimeout(() => { pintar(); if (de === paso && !esFuera()) ir(paso + 1); }, 180); }
+    });
+  });
+  const BOTON = { "Fotos de mis trabajos": "Ver trabajos", "Mis servicios y precios": "Ver precios", "Las opiniones de mis clientas": "Leer opiniones" };
+  const previa = form.querySelector(".previa");
+  form.negocio.addEventListener("input", () => {
+    const [n, ...barrio] = form.negocio.value.split(",");
+    previa.hidden = previa.nextElementSibling.hidden = !n.trim();
+    previa.querySelector("b").textContent = n.trim();
+    previa.querySelector("span").textContent = barrio.join(",").trim();
+    previa.querySelector("em").textContent = BOTON[form.destacar.value] || "Reservar cita";
+  });
+  obligatorios.forEach((i) => i.addEventListener("input", () => i.getAttribute("aria-invalid") === "true" && marcar(i)));
+  form.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const mal = obligatorios.filter((i) => pasos[paso].contains(i)).filter(marcar);
+    if (mal.length) return mal[0].focus();
+    if (paso < pasos.length - 1) { if (!enviar.hidden) ir(paso + 1); return; }
+    const b = enviar, texto = b.textContent;
+    b.disabled = true; b.textContent = "Enviando…"; fallo.hidden = true;
+    try {
+      const r = await fetch(form.action, { method: "POST", body: new FormData(form), referrerPolicy: "same-origin" });
+      if (!r.ok || !(await r.json()).success) throw new Error(r.status);
+      window.posthog?.capture("peticion_web_peluqueria");
+      document.getElementById("quien").textContent = form.nombre.value.trim().split(" ")[0];
+      form.hidden = true; hecho.hidden = false; hecho.focus();
+    } catch {
+      fallo.hidden = false; b.disabled = false; b.textContent = texto;
+    }
+  });
+  // La promoción se cierra de verdad: desde el 7 de enero no se admiten peticiones
+  if (Date.now() >= Date.parse("2027-01-07T00:00:00+01:00")) {
+    document.getElementById("plazo").textContent = "La promoción de Navidad terminó el 6 de enero. Escríbenos a hola@tunedgrowth.com y te contamos la oferta actual.";
+    form.querySelectorAll(".paso, .avance, button, .legal").forEach((e) => { e.hidden = true; });
+  }
+</script>
+<script type="module" src="/assets/analitica.js"></script>
+</body>
+</html>

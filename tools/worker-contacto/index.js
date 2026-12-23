@@ -6,6 +6,8 @@ import { EmailMessage } from "cloudflare:email";
 const DESTINO = "tunedgrowth@gmail.com";
 const REMITENTE = "formulario@tunedgrowth.com";
 const CAMPOS = { nombre: "Nombre", negocio: "Negocio", email: "Email", telefono: "Teléfono", web: "Web / interés" };
+// Solo aparecen en el correo si el formulario los envía (landing de peluquerías)
+const EXTRA = { situacion: "Web actual", perfil: "Para quién", destacar: "Quiere destacar" };
 
 const json = (obj, status = 200) =>
   new Response(JSON.stringify(obj), { status, headers: { "content-type": "application/json; charset=utf-8" } });
@@ -35,13 +37,16 @@ export default {
 
     const email = limpio(datos.email, 200);
     const nombre = limpio(datos.nombre, 200);
-    if (!nombre || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-      return json({ success: false, message: "Faltan el nombre o un email válido" }, 400);
+    // Hace falta el nombre y una forma de responder: email válido o, si no hay email, un teléfono
+    const telefonoOk = limpio(datos.telefono, 50).replace(/\D/g, "").length >= 9;
+    if (!nombre || !(email ? /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) : telefonoOk)) {
+      return json({ success: false, message: "Faltan el nombre y un email o teléfono válido" }, 400);
     }
 
     const asunto = (limpio(datos._subject, 160) || "Nuevo contacto — tunedgrowth.com") + ` · ${nombre}`;
     const texto =
       Object.entries(CAMPOS).map(([k, t]) => `${t}: ${limpio(datos[k], 2000) || "—"}`).join("\n") +
+      Object.entries(EXTRA).filter(([k]) => limpio(datos[k])).map(([k, t]) => `\n${t}: ${limpio(datos[k], 200)}`).join("") +
       `\n\nPágina: ${limpio(request.headers.get("referer"), 300) || "—"}` +
       `\nPaís: ${request.cf?.country || "—"}` +
       `\nFecha: ${new Date().toISOString()}\n`;
@@ -49,7 +54,7 @@ export default {
     const mime = [
       `From: Web Tuned Growth <${REMITENTE}>`,
       `To: ${DESTINO}`,
-      `Reply-To: ${email}`,
+      ...(email ? [`Reply-To: ${email}`] : []),
       `Subject: =?UTF-8?B?${b64(asunto)}?=`,
       `Message-ID: <${crypto.randomUUID()}@tunedgrowth.com>`,
       `Date: ${new Date().toUTCString()}`,
