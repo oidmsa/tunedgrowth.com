@@ -45,21 +45,39 @@
   <h1>Política de cookies</h1>
 
   <h2>Qué medimos y cómo</h2>
-  <p>Usamos <strong>PostHog</strong> (servidores en la Unión Europea) para
-  entender cómo se usa la web: de dónde llegan las visitas, qué páginas se ven
-  y dónde se hace clic. Funciona de dos maneras según tu elección:</p>
+  <p>Medimos cómo se usa la web y si nuestros anuncios funcionan. Las
+  herramientas se cargan con <strong>Google Tag Manager</strong>, que por sí
+  mismo no instala cookies. Lo que ocurre depende de tu elección:</p>
   <ul>
-    <li><strong>Si no aceptas o rechazas:</strong> medición anónima
-    <strong>sin cookies</strong> y sin guardar nada en tu navegador (visitas,
-    página de origen, país aproximado). No se graban sesiones.</li>
-    <li><strong>Si aceptas:</strong> PostHog guarda un identificador en tu
-    navegador (cookie <code>ph_*</code> y almacenamiento local, hasta 1 año)
-    para reconocer visitas repetidas, y graba de forma anónima la navegación
-    (clics y desplazamiento, con los campos de formulario ocultos) para
-    mejorar la web. Las grabaciones se conservan 30 días.</li>
+    <li><strong>Si no aceptas o rechazas:</strong> solo
+    <strong>PostHog</strong> (servidores en la Unión Europea) cuenta visitas de
+    forma anónima, <strong>sin cookies</strong> y sin guardar un identificador en
+    tu navegador (visitas, página de origen, país aproximado). No se graban
+    sesiones y no se cargan Google Analytics ni Meta.</li>
+    <li><strong>Si aceptas la analítica:</strong> PostHog reconoce visitas
+    repetidas y graba de forma anónima la navegación (clics y desplazamiento,
+    con los campos de formulario ocultos; las grabaciones se conservan 30 días),
+    y <strong>Google Analytics</strong> mide páginas vistas y formularios
+    enviados.</li>
+    <li><strong>Si aceptas la publicidad:</strong> el <strong>píxel de
+    Meta</strong> registra las páginas vistas y si se envía un formulario, para
+    medir nuestros anuncios en Facebook e Instagram y mostrarlos a personas a
+    las que puedan interesar. No enviamos a Meta lo que escribes.</li>
   </ul>
+
+  <h2>Cookies que se instalan si aceptas</h2>
+  <ul>
+    <li><strong>Analítica, PostHog:</strong> <code>ph_*</code> (cookie y
+    almacenamiento local), hasta 1 año.</li>
+    <li><strong>Analítica, Google Ireland Ltd.:</strong> <code>_ga</code> y
+    <code>_ga_*</code>, hasta 2 años.</li>
+    <li><strong>Publicidad, Meta Platforms Ireland Ltd.:</strong>
+    <code>_fbp</code> y <code>_fbc</code>, 90 días.</li>
+  </ul>
+  <p>Google y Meta pueden tratar datos en Estados Unidos, amparados en el Marco
+  de Privacidad de Datos UE-EE. UU.</p>
   <p>Guardamos tu elección en tu navegador (<code>tg_cookies</code>) para no
-  volver a preguntarte. Puedes cambiarla cuando quieras:
+  volver a preguntarte. Puedes cambiarla o retirarla cuando quieras:
   <a href="#" onclick="window.tgCookies && tgCookies(); return false;">cambiar mis preferencias de cookies</a>.</p>
 
   <h2>Servicios externos</h2>
@@ -70,17 +88,16 @@
     <li><strong>GitHub Pages y Cloudflare:</strong> el sitio se sirve desde
     GitHub a través de Cloudflare, que pueden registrar datos técnicos de
     conexión según su propia política.</li>
-    <li><strong>jsDelivr:</strong> desde ahí se carga el código de PostHog.</li>
     <li><strong>Formulario de contacto:</strong> se envía a través de
     Cloudflare por correo electrónico a hola@tunedgrowth.com; no utiliza cookies.</li>
   </ul>
 
-  <p class="muted">Última actualización: noviembre de 2026.</p>
+  <p class="muted">Última actualización: diciembre de 2026.</p>
 </main>
 <footer><div class="wrap">
   <span>© 2026 Tuned Growth · Madrid</span>
   <span><a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="/cookies.html">Cookies</a></span>
 </div></footer>
-<script type="module" src="/assets/analitica.js"></script>
+<script type="module" src="/assets/analitica.js?v=2"></script>
 </body>
 </html>

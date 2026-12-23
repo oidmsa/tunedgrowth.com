@@ -1,0 +1,807 @@
+{
+ "exportFormatVersion": 2,
+ "exportTime": "2026-12-23 10:00:00",
+ "containerVersion": {
+  "path": "accounts/6263026192/containers/202908372/versions/0",
+  "accountId": "6263026192",
+  "containerId": "202908372",
+  "containerVersionId": "0",
+  "container": {
+   "accountId": "6263026192",
+   "containerId": "202908372",
+   "path": "accounts/6263026192/containers/202908372",
+   "name": "tunedgrowth.com",
+   "publicId": "GTM-5MSRQ4T3",
+   "usageContext": [
+    "WEB"
+   ]
+  },
+  "builtInVariable": [
+   {
+    "accountId": "6263026192",
+    "containerId": "202908372",
+    "type": "PAGE_URL",
+    "name": "Page URL"
+   },
+   {
+    "accountId": "6263026192",
+    "containerId": "202908372",
+    "type": "PAGE_HOSTNAME",
+    "name": "Page Hostname"
+   },
+   {
+    "accountId": "6263026192",
+    "containerId": "202908372",
+    "type": "PAGE_PATH",
+    "name": "Page Path"
+   },
+   {
+    "accountId": "6263026192",
+    "containerId": "202908372",
+    "type": "REFERRER",
+    "name": "Referrer"
+   },
+   {
+    "accountId": "6263026192",
+    "containerId": "202908372",
+    "type": "EVENT",
+    "name": "Event"
+   }
+  ],
+  "variable": [
+   {
+    "accountId": "6263026192",
+    "containerId": "202908372",
+    "variableId": "1",
+    "name": "DLV - analitica",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "analitica"
+     }
+    ]
+   },
+   {
+    "accountId": "6263026192",
+    "containerId": "202908372",
+    "variableId": "2",
+    "name": "DLV - publicidad",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "publicidad"
+     }
+    ]
+   },
+   {
+    "accountId": "6263026192",
+    "containerId": "202908372",
+    "variableId": "3",
+    "name": "DLV - paso",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "paso"
+     }
+    ]
+   }
+  ],
+  "trigger": [
+   {
+    "accountId": "6263026192",
+    "containerId": "202908372",
+    "triggerId": "11",
+    "name": "Consentimiento - cualquier cambio",
+    "type": "CUSTOM_EVENT",
+    "customEventFilter": [
+     {
+      "type": "MATCH_REGEX",
+      "parameter": [
+       {
+        "type": "TEMPLATE",
+        "key": "arg0",
+        "value": "{{_event}}"
+       },
+       {
+        "type": "TEMPLATE",
+        "key": "arg1",
+        "value": "^consentimiento$"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "accountId": "6263026192",
+    "containerId": "202908372",
+    "triggerId": "12",
+    "name": "Consentimiento - analítica aceptada",
+    "type": "CUSTOM_EVENT",
+    "customEventFilter": [
+     {
+      "type": "MATCH_REGEX",
+      "parameter": [
+       {
+        "type": "TEMPLATE",
+        "key": "arg0",
+        "value": "{{_event}}"
+       },
+       {
+        "type": "TEMPLATE",
+        "key": "arg1",
+        "value": "^consentimiento$"
+       }
+      ]
+     }
+    ],
+    "filter": [
+     {
+      "type": "EQUALS",
+      "parameter": [
+       {
+        "type": "TEMPLATE",
+        "key": "arg0",
+        "value": "{{DLV - analitica}}"
+       },
+       {
+        "type": "TEMPLATE",
+        "key": "arg1",
+        "value": "true"
+       }
+      ]
+     },
+     {
+      "type": "STARTS_WITH",
+      "parameter": [
+       {
+        "type": "TEMPLATE",
+        "key": "arg0",
+        "value": "{{Page Path}}"
+       },
+       {
+        "type": "TEMPLATE",
+        "key": "arg1",
+        "value": "/informes/"
+       },
+       {
+        "type": "BOOLEAN",
+        "key": "negate",
+        "value": "true"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "accountId": "6263026192",
+    "containerId": "202908372",
+    "triggerId": "13",
+    "name": "Consentimiento - publicidad aceptada",
+    "type": "CUSTOM_EVENT",
+    "customEventFilter": [
+     {
+      "type": "MATCH_REGEX",
+      "parameter": [
+       {
+        "type": "TEMPLATE",
+        "key": "arg0",
+        "value": "{{_event}}"
+       },
+       {
+        "type": "TEMPLATE",
+        "key": "arg1",
+        "value": "^consentimiento$"
+       }
+      ]
+     }
+    ],
+    "filter": [
+     {
+      "type": "EQUALS",
+      "parameter": [
+       {
+        "type": "TEMPLATE",
+        "key": "arg0",
+        "value": "{{DLV - publicidad}}"
+       },
+       {
+        "type": "TEMPLATE",
+        "key": "arg1",
+        "value": "true"
+       }
+      ]
+     },
+     {
+      "type": "STARTS_WITH",
+      "parameter": [
+       {
+        "type": "TEMPLATE",
+        "key": "arg0",
+        "value": "{{Page Path}}"
+       },
+       {
+        "type": "TEMPLATE",
+        "key": "arg1",
+        "value": "/informes/"
+       },
+       {
+        "type": "BOOLEAN",
+        "key": "negate",
+        "value": "true"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "accountId": "6263026192",
+    "containerId": "202908372",
+    "triggerId": "14",
+    "name": "Contacto enviado - analítica",
+    "type": "CUSTOM_EVENT",
+    "customEventFilter": [
+     {
+      "type": "MATCH_REGEX",
+      "parameter": [
+       {
+        "type": "TEMPLATE",
+        "key": "arg0",
+        "value": "{{_event}}"
+       },
+       {
+        "type": "TEMPLATE",
+        "key": "arg1",
+        "value": "^(formulario_enviado|peticion_web_peluqueria)$"
+       }
+      ]
+     }
+    ],
+    "filter": [
+     {
+      "type": "EQUALS",
+      "parameter": [
+       {
+        "type": "TEMPLATE",
+        "key": "arg0",
+        "value": "{{DLV - analitica}}"
+       },
+       {
+        "type": "TEMPLATE",
+        "key": "arg1",
+        "value": "true"
+       }
+      ]
+     },
+     {
+      "type": "STARTS_WITH",
+      "parameter": [
+       {
+        "type": "TEMPLATE",
+        "key": "arg0",
+        "value": "{{Page Path}}"
+       },
+       {
+        "type": "TEMPLATE",
+        "key": "arg1",
+        "value": "/informes/"
+       },
+       {
+        "type": "BOOLEAN",
+        "key": "negate",
+        "value": "true"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "accountId": "6263026192",
+    "containerId": "202908372",
+    "triggerId": "15",
+    "name": "Contacto enviado - publicidad",
+    "type": "CUSTOM_EVENT",
+    "customEventFilter": [
+     {
+      "type": "MATCH_REGEX",
+      "parameter": [
+       {
+        "type": "TEMPLATE",
+        "key": "arg0",
+        "value": "{{_event}}"
+       },
+       {
+        "type": "TEMPLATE",
+        "key": "arg1",
+        "value": "^(formulario_enviado|peticion_web_peluqueria)$"
+       }
+      ]
+     }
+    ],
+    "filter": [
+     {
+      "type": "EQUALS",
+      "parameter": [
+       {
+        "type": "TEMPLATE",
+        "key": "arg0",
+        "value": "{{DLV - publicidad}}"
+       },
+       {
+        "type": "TEMPLATE",
+        "key": "arg1",
+        "value": "true"
+       }
+      ]
+     },
+     {
+      "type": "STARTS_WITH",
+      "parameter": [
+       {
+        "type": "TEMPLATE",
+        "key": "arg0",
+        "value": "{{Page Path}}"
+       },
+       {
+        "type": "TEMPLATE",
+        "key": "arg1",
+        "value": "/informes/"
+       },
+       {
+        "type": "BOOLEAN",
+        "key": "negate",
+        "value": "true"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "accountId": "6263026192",
+    "containerId": "202908372",
+    "triggerId": "16",
+    "name": "Paso del formulario - analítica",
+    "type": "CUSTOM_EVENT",
+    "customEventFilter": [
+     {
+      "type": "MATCH_REGEX",
+      "parameter": [
+       {
+        "type": "TEMPLATE",
+        "key": "arg0",
+        "value": "{{_event}}"
+       },
+       {
+        "type": "TEMPLATE",
+        "key": "arg1",
+        "value": "^peluqueria_paso$"
+       }
+      ]
+     }
+    ],
+    "filter": [
+     {
+      "type": "EQUALS",
+      "parameter": [
+       {
+        "type": "TEMPLATE",
+        "key": "arg0",
+        "value": "{{DLV - analitica}}"
+       },
+       {
+        "type": "TEMPLATE",
+        "key": "arg1",
+        "value": "true"
+       }
+      ]
+     },
+     {
+      "type": "STARTS_WITH",
+      "parameter": [
+       {
+        "type": "TEMPLATE",
+        "key": "arg0",
+        "value": "{{Page Path}}"
+       },
+       {
+        "type": "TEMPLATE",
+        "key": "arg1",
+        "value": "/informes/"
+       },
+       {
+        "type": "BOOLEAN",
+        "key": "negate",
+        "value": "true"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "accountId": "6263026192",
+    "containerId": "202908372",
+    "triggerId": "17",
+    "name": "Eventos de formularios",
+    "type": "CUSTOM_EVENT",
+    "customEventFilter": [
+     {
+      "type": "MATCH_REGEX",
+      "parameter": [
+       {
+        "type": "TEMPLATE",
+        "key": "arg0",
+        "value": "{{_event}}"
+       },
+       {
+        "type": "TEMPLATE",
+        "key": "arg1",
+        "value": "^(formulario_enviado|peticion_web_peluqueria|peluqueria_paso)$"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tag": [
+   {
+    "accountId": "6263026192",
+    "containerId": "202908372",
+    "tagId": "21",
+    "name": "PostHog - base",
+    "type": "html",
+    "parameter": [
+     {
+      "type": "TEMPLATE",
+      "key": "html",
+      "value": "<script>\n!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(\".\");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement(\"script\")).type=\"text/javascript\",p.crossOrigin=\"anonymous\",p.async=!0,p.src=s.api_host.replace(\".i.posthog.com\",\"-assets.i.posthog.com\")+\"/static/array.js\",(r=t.getElementsByTagName(\"script\")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a=\"posthog\",u.people=u.people||[],Object.defineProperty(u,\"toString\",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e=\"posthog\";return\"posthog\"!==a&&(e+=\".\"+a),t||(e+=\" (stub)\"),e}}),Object.defineProperty(u.people,\"toString\",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+\".people (stub)\"}}),o=\"init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug\".split(\" \"),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);\nposthog.init('phc_yfgwThxUkoRWU3V7pwACuXFw6AUJvvYqhKtTzSWcUK93', {api_host: 'https://eu.i.posthog.com', ui_host: 'https://eu.posthog.com', defaults: '2026-08-30', cookieless_mode: 'on_reject', session_recording: {maskAllInputs: true}});\n</script>"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "supportDocumentWrite",
+      "value": "false"
+     }
+    ],
+    "firingTriggerId": [
+     "2147479573"
+    ],
+    "tagFiringOption": "ONCE_PER_LOAD",
+    "monitoringMetadata": {
+     "type": "MAP"
+    },
+    "consentSettings": {
+     "consentStatus": "NOT_NEEDED"
+    }
+   },
+   {
+    "accountId": "6263026192",
+    "containerId": "202908372",
+    "tagId": "22",
+    "name": "PostHog - consentimiento",
+    "type": "html",
+    "parameter": [
+     {
+      "type": "TEMPLATE",
+      "key": "html",
+      "value": "<script>\nwindow.posthog && posthog[{{DLV - analitica}} ? 'opt_in_capturing' : 'opt_out_capturing']();\n</script>"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "supportDocumentWrite",
+      "value": "false"
+     }
+    ],
+    "firingTriggerId": [
+     "11"
+    ],
+    "tagFiringOption": "ONCE_PER_EVENT",
+    "monitoringMetadata": {
+     "type": "MAP"
+    },
+    "consentSettings": {
+     "consentStatus": "NOT_NEEDED"
+    }
+   },
+   {
+    "accountId": "6263026192",
+    "containerId": "202908372",
+    "tagId": "23",
+    "name": "PostHog - eventos",
+    "type": "html",
+    "parameter": [
+     {
+      "type": "TEMPLATE",
+      "key": "html",
+      "value": "<script>\nwindow.posthog && posthog.capture({{Event}}, {{Event}} === 'peluqueria_paso' ? {paso: {{DLV - paso}}} : {pagina: {{Page Path}}});\n</script>"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "supportDocumentWrite",
+      "value": "false"
+     }
+    ],
+    "firingTriggerId": [
+     "17"
+    ],
+    "tagFiringOption": "ONCE_PER_EVENT",
+    "monitoringMetadata": {
+     "type": "MAP"
+    },
+    "consentSettings": {
+     "consentStatus": "NOT_NEEDED"
+    }
+   },
+   {
+    "accountId": "6263026192",
+    "containerId": "202908372",
+    "tagId": "24",
+    "name": "GA4 - base",
+    "type": "googtag",
+    "parameter": [
+     {
+      "type": "TEMPLATE",
+      "key": "tagId",
+      "value": "G-8Q4X7W59Y3"
+     }
+    ],
+    "firingTriggerId": [
+     "12"
+    ],
+    "tagFiringOption": "ONCE_PER_LOAD",
+    "monitoringMetadata": {
+     "type": "MAP"
+    },
+    "consentSettings": {
+     "consentStatus": "NEEDED",
+     "consentType": {
+      "type": "LIST",
+      "list": [
+       {
+        "type": "TEMPLATE",
+        "value": "analytics_storage"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "accountId": "6263026192",
+    "containerId": "202908372",
+    "tagId": "25",
+    "name": "GA4 - generate_lead",
+    "type": "gaawe",
+    "parameter": [
+     {
+      "type": "BOOLEAN",
+      "key": "sendEcommerceData",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "eventName",
+      "value": "generate_lead"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "measurementIdOverride",
+      "value": "G-8Q4X7W59Y3"
+     },
+     {
+      "type": "LIST",
+      "key": "eventSettingsTable",
+      "list": [
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "formulario"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{Event}}"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "firingTriggerId": [
+     "14"
+    ],
+    "tagFiringOption": "ONCE_PER_EVENT",
+    "monitoringMetadata": {
+     "type": "MAP"
+    },
+    "consentSettings": {
+     "consentStatus": "NEEDED",
+     "consentType": {
+      "type": "LIST",
+      "list": [
+       {
+        "type": "TEMPLATE",
+        "value": "analytics_storage"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "accountId": "6263026192",
+    "containerId": "202908372",
+    "tagId": "26",
+    "name": "GA4 - peluqueria_paso",
+    "type": "gaawe",
+    "parameter": [
+     {
+      "type": "BOOLEAN",
+      "key": "sendEcommerceData",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "eventName",
+      "value": "peluqueria_paso"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "measurementIdOverride",
+      "value": "G-8Q4X7W59Y3"
+     },
+     {
+      "type": "LIST",
+      "key": "eventSettingsTable",
+      "list": [
+       {
+        "type": "MAP",
+        "map": [
+         {
+          "type": "TEMPLATE",
+          "key": "parameter",
+          "value": "paso"
+         },
+         {
+          "type": "TEMPLATE",
+          "key": "parameterValue",
+          "value": "{{DLV - paso}}"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "firingTriggerId": [
+     "16"
+    ],
+    "tagFiringOption": "ONCE_PER_EVENT",
+    "monitoringMetadata": {
+     "type": "MAP"
+    },
+    "consentSettings": {
+     "consentStatus": "NEEDED",
+     "consentType": {
+      "type": "LIST",
+      "list": [
+       {
+        "type": "TEMPLATE",
+        "value": "analytics_storage"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "accountId": "6263026192",
+    "containerId": "202908372",
+    "tagId": "27",
+    "name": "Meta - base",
+    "type": "html",
+    "parameter": [
+     {
+      "type": "TEMPLATE",
+      "key": "html",
+      "value": "<script>\n!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');\nfbq('set', 'autoConfig', false, '2704389559996458');\nfbq('init', '2704389559996458');\nfbq('track', 'PageView');\n</script>"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "supportDocumentWrite",
+      "value": "false"
+     }
+    ],
+    "firingTriggerId": [
+     "13"
+    ],
+    "tagFiringOption": "ONCE_PER_LOAD",
+    "monitoringMetadata": {
+     "type": "MAP"
+    },
+    "consentSettings": {
+     "consentStatus": "NEEDED",
+     "consentType": {
+      "type": "LIST",
+      "list": [
+       {
+        "type": "TEMPLATE",
+        "value": "ad_storage"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "accountId": "6263026192",
+    "containerId": "202908372",
+    "tagId": "28",
+    "name": "Meta - Lead",
+    "type": "html",
+    "parameter": [
+     {
+      "type": "TEMPLATE",
+      "key": "html",
+      "value": "<script>\nwindow.fbq && fbq('track', 'Lead', {content_name: {{Event}}});\n</script>"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "supportDocumentWrite",
+      "value": "false"
+     }
+    ],
+    "firingTriggerId": [
+     "15"
+    ],
+    "tagFiringOption": "ONCE_PER_EVENT",
+    "monitoringMetadata": {
+     "type": "MAP"
+    },
+    "consentSettings": {
+     "consentStatus": "NEEDED",
+     "consentType": {
+      "type": "LIST",
+      "list": [
+       {
+        "type": "TEMPLATE",
+        "value": "ad_storage"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

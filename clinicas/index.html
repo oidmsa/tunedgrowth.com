@@ -1263,13 +1263,13 @@
       if (!r.ok || d.success === "false") throw new Error();
       cf.style.display = "none";
       document.getElementById("cf-done").classList.add("show");
-      window.posthog && posthog.capture("formulario_enviado", { pagina: location.pathname });
+      (window.dataLayer = window.dataLayer || []).push({ event: "formulario_enviado" });
     } catch {
       err.style.display = "block";
       btn.disabled = false; btn.textContent = "Solicitar una demo";
     }
   });
 </script>
-<script type="module" src="/assets/analitica.js"></script>
+<script type="module" src="/assets/analitica.js?v=2"></script>
 </body>
 </html>
