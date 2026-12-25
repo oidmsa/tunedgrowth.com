@@ -217,7 +217,7 @@
         <fieldset class="paso">
           <legend>¿Cómo se llama tu negocio?</legend>
           <div class="campo"><label for="negocio">Nombre y barrio</label><input id="negocio" name="negocio" autocomplete="organization" maxlength="200" placeholder="Flores Olmo, Chamberí" required data-falta="Escribe el nombre de tu negocio."></div>
-          <div class="previa" aria-hidden="true" hidden><img src="img/interior.webp" alt="" width="640" height="600" loading="lazy"><b></b><span></span><em></em></div>
+          <div class="previa" aria-hidden="true" hidden><img src="img/fondos/comercio.webp" alt="" width="760" height="380" loading="lazy"><b></b><span></span><em></em></div>
           <p class="nota" hidden>Una idea rápida. La tuya llevará tus fotos.</p>
         </fieldset>
         <fieldset class="paso">
@@ -405,10 +405,44 @@
   });
   const BOTON = { "Fotos de mi negocio": "Ver fotos", "Mis productos o servicios y precios": "Ver precios", "Las opiniones de mis clientes": "Leer opiniones" };
   const previa = form.querySelector(".previa");
+  // Foto de fondo según el tipo de negocio que se lee en el nombre. Sin acentos y tolerando faltas comunes (gymnasio, pelukeria)
+  // ponytail: lista cerrada de palabras; si hace falta más precisión, preguntar el sector en un paso
+  const FONDOS = {
+    gimnasio: /\bg[iy]m|\bfit|fitness|crossfit|cross fit|pilates|\byoga|\bbox(eo|ing)|entrena|artes marciales/,
+    mascotas: /veterinari|mascota|canin[oa]|\bperr|\bpet(s|\b)|\bgat(o|os|uno)\b/,
+    peluqueria: /\bpelu|barber|\bhair|estilista/,
+    estetica: /estetic|\bunas\b|\bnails?\b|manicura|belleza|beauty|\bspa\b|masaj|depila|\bpestanas/,
+    cafeteria: /\bcafe|\bcoffee|panader|pasteler|\bbakery|obrador|churrer|\bhelader|brunch/,
+    restaurante: /restaura|\bbar\b|tabern|\btasca|\bpizz|burger|hamburgu|\btapas|\basador|\bsushi|cervec|\bmeson\b|\bkebab|marisqu|arrocer|\bbodega|trattoria|gastro/,
+    clinica: /clinic|\bdent|odonto|fisio|medic[oa]|podolog|psicolog|osteopat|\boptica|farmacia/,
+    taller: /\btaller|mecanic|neumatic|\bmotos?\b|\bautos?\b|\bcoches?\b|automo|\bchapa/,
+    moda: /\bmoda|\bropa\b|boutique|zapat|calzado|joyer|lencer|\bvestid/,
+    flores: /\bflor(es|ista|ister\w*)?\b|\bramos\b|\bplantas\b/,
+    despacho: /abogad|asesor|gestor|inmobiliari|notari|arquitect|\bseguros|consultor|despacho|coworking/,
+  };
+  const foto = (t) => t === "flores" ? "img/interior.webp" : `img/fondos/${t}.webp`;
+  function tipoDe(nombre) {
+    const n = nombre.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    // «Peluquería canina» es de mascotas; en el resto manda la palabra que va antes («Café Las Flores»)
+    if (FONDOS.mascotas.test(n)) return "mascotas";
+    let tipo = "comercio", antes = Infinity;
+    for (const [t, re] of Object.entries(FONDOS)) { const i = n.search(re); if (i >= 0 && i < antes) { tipo = t; antes = i; } }
+    return tipo;
+  }
+  let fondo = "comercio";
+  function ponerFondo(t) {
+    if (t === fondo) return;
+    fondo = t;
+    const nueva = new Image();
+    // Se cambia cuando ya ha cargado, y solo si no se ha escrito otra cosa mientras tanto
+    nueva.onload = () => { if (fondo === t) previa.querySelector("img").src = nueva.src; };
+    nueva.src = foto(t);
+  }
   form.negocio.addEventListener("input", () => {
     const [n, ...barrio] = form.negocio.value.split(",");
     previa.hidden = previa.nextElementSibling.hidden = !n.trim();
     previa.querySelector("b").textContent = n.trim();
+    ponerFondo(tipoDe(n));
     previa.querySelector("span").textContent = barrio.join(",").trim();
     previa.querySelector("em").textContent = BOTON[form.destacar.value] || "Reservar";
   });
