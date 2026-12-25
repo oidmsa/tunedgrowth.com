@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publica tu web | Tuned Growth</title>
+<meta name="description" content="Activa la cuota y publicamos tu web en 5 días laborables como máximo.">
+<!-- Página privada que se manda por WhatsApp al aprobar el diseño. Los datos van tras la almohadilla para que no lleguen al servidor:
+     /activar/#negocio=Flores%20Olmo&nombre=Ana&plan=69&foto=flores-olmo (captura en img/flores-olmo.webp; sin foto no sale el móvil)   ·   después de pagar, Stripe vuelve a /activar/?listo=1 -->
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: light; --papel: #f3f0e9; --tinta: #171310; --suave: #5f564d; --linea: #d3cbbd; --naranja: #c8452b; --naranja-osc: #a93720; --noche: #140d0a; --t: "Bricolage Grotesque", sans-serif; }
+  * { box-sizing: border-box; margin: 0; min-width: 0; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { font: 400 1.0625rem/1.55 Inter, -apple-system, "Segoe UI", sans-serif; color: var(--tinta); background: var(--papel); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--t); font-weight: 800; letter-spacing: -.03em; line-height: 1.06; text-wrap: balance; overflow-wrap: anywhere; }
+  h2 { font-size: clamp(1.75rem, 4.6vw, 2.3rem); }
+  h3 { font-size: 1.2rem; letter-spacing: -.02em; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-underline-offset: 4px; }
+  :focus-visible { outline: 3px solid var(--naranja); outline-offset: 3px; }
+  .ancho { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+  .cima { background: var(--noche); color: #fff; }
+  .cima .ancho { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; padding-bottom: 14px; }
+  .marca { display: inline-flex; align-items: center; gap: 11px; font: 700 1.05rem/1 var(--t); white-space: nowrap; }
+  .marca span { width: 36px; height: 36px; border-radius: 7px; background: #fff; color: var(--tinta); display: grid; place-items: center; font-size: .95rem; }
+  .cima a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: .95rem; white-space: nowrap; }
+  .heroe { background: var(--noche); color: #fff; overflow: hidden; }
+  .heroe .ancho { padding-top: 26px; padding-bottom: 40px; }
+  h1 { font-size: clamp(2.6rem, 10.6vw, 4.1rem); }
+  .heroe p { color: #f0dfd2; font-size: 1.14rem; margin-top: 16px; max-width: 30em; }
+  .heroe img { width: 210px; border: 7px solid #000; outline: 1px solid #4a3a32; border-radius: 30px; margin: 30px auto -150px; }
+
+  .tarjeta { background: #fff; border-radius: 14px; padding: 24px 22px 22px; box-shadow: 0 1px 0 var(--linea), 0 18px 44px -22px #140d0a59; }
+  .cifra { font: 800 3.4rem/1 var(--t); letter-spacing: -.045em; margin-top: 10px; }
+  .cifra small { font: 500 1rem/1 Inter, sans-serif; letter-spacing: 0; color: var(--suave); }
+  .tarjeta ul { list-style: none; padding: 0; margin-top: 16px; display: grid; gap: 8px; }
+  .tarjeta li { position: relative; padding-left: 28px; line-height: 1.45; }
+  .tarjeta li::before { content: ""; position: absolute; left: 3px; top: .32em; width: 14px; height: 7px; border: solid var(--naranja); border-width: 0 0 2.5px 2.5px; transform: rotate(-45deg); }
+  .extra { display: flex; gap: 13px; align-items: flex-start; margin-top: 18px; padding: 15px; border: 1.5px dashed var(--naranja); border-radius: 10px; background: #fdf1ec; cursor: pointer; line-height: 1.4; font-size: .98rem; }
+  .extra input { width: 24px; height: 24px; flex: none; margin: 0; accent-color: var(--naranja); }
+  .extra b { display: block; font-weight: 600; }
+  dl.cuenta { margin-top: 18px; border-top: 1px solid var(--linea); padding-top: 10px; }
+  .cuenta div { display: flex; justify-content: space-between; gap: 14px; padding: 4px 0; color: var(--suave); }
+  .cuenta dd { font-variant-numeric: tabular-nums; }
+  .cuenta div:last-child { color: var(--tinta); font: 700 1.2rem/1.4 var(--t); padding-top: 8px; }
+  .boton { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 58px; border: 0; border-radius: 8px; background: var(--naranja); color: #fff; font: 700 1.18rem/1.2 var(--t); padding: 12px 24px; text-decoration: none; cursor: pointer; }
+  .boton:hover { background: var(--naranja-osc); }
+  .tarjeta .boton { margin-top: 14px; }
+  .medios { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 14px; font-size: .86rem; font-weight: 500; }
+  .medios span { border: 1px solid var(--linea); border-radius: 5px; padding: 4px 9px; }
+  .letra { font-size: .9rem; line-height: 1.5; color: var(--suave); margin-top: 14px; }
+  .letra b { color: var(--tinta); font-weight: 600; }
+
+  .cuerpo { display: grid; gap: 64px; padding-top: 28px; padding-bottom: 72px; }
+  .resto { display: grid; gap: 60px; }
+  .pasos { list-style: none; padding: 0; margin-top: 24px; display: grid; }
+  .pasos li { position: relative; padding: 0 0 26px 34px; }
+  .pasos li::before { content: ""; position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border-radius: 50%; border: 4px solid var(--naranja); background: var(--papel); z-index: 1; }
+  .pasos li:not(:last-child)::after { content: ""; position: absolute; left: 7px; top: 14px; bottom: -6px; width: 2px; background: var(--naranja); }
+  .pasos li:last-child { padding-bottom: 0; }
+  .pasos b { display: block; font: 700 1.2rem/1.3 var(--t); }
+  .pasos span, .suave { color: var(--suave); }
+  .promesa { background: var(--naranja); color: #fff; border-radius: 14px; padding: 28px 24px; }
+  .promesa p { margin-top: 12px; max-width: 34em; }
+  .wa { display: inline-flex; align-items: center; min-height: 48px; margin-top: 8px; font-weight: 600; }
+  details { border-top: 1px solid var(--linea); }
+  details:last-child { border-bottom: 1px solid var(--linea); }
+  summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 58px; padding: 12px 0; font-weight: 600; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font: 400 1.6rem/1 Inter, sans-serif; color: var(--naranja); }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--suave); padding: 0 0 18px; max-width: 38em; }
+  .preguntas { margin-top: 18px; }
+  .fija { position: fixed; inset: auto 0 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 14px; background: #fff; border-top: 1px solid var(--linea); padding: 10px 18px calc(10px + env(safe-area-inset-bottom)); }
+  .fija b { display: block; font: 700 1.15rem/1.2 var(--t); }
+  .fija small { color: var(--suave); font-size: .85rem; }
+  .fija .boton { min-height: 50px; font-size: 1.05rem; padding: 8px 20px; }
+  footer { border-top: 1px solid var(--linea); padding: 24px 0 100px; font-size: .9rem; color: var(--suave); }
+  footer .ancho { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
+  .fin { max-width: 680px; padding-top: 48px; padding-bottom: 80px; }
+  .fin h1 { font-size: clamp(2.4rem, 8vw, 3.6rem); }
+  .fin > p { margin-top: 16px; font-size: 1.14rem; }
+
+  @media (min-width: 900px) {
+    .heroe .ancho { display: grid; grid-template-columns: 1fr 400px; column-gap: 64px; min-height: 380px; padding-top: 44px; }
+    .heroe img { display: none; }
+    .cuerpo { grid-template-columns: 1fr 400px; gap: 64px; padding-top: 60px; align-items: start; }
+    .tarjeta { order: 2; position: sticky; top: 20px; margin-top: -385px; padding: 28px; }
+    .fija { display: none; }
+    footer { padding-bottom: 30px; }
+  }
+</style>
+</head>
+<body>
+<header class="cima"><div class="ancho"><div class="marca"><span>TG</span>Tuned Growth</div><a href="https://wa.me/34635781624?text=Hola%2C%20tengo%20una%20duda%20antes%20de%20publicar%20mi%20web">¿Dudas? WhatsApp</a></div></header>
+
+<main id="oferta">
+  <div class="heroe"><div class="ancho"><div>
+    <h1><span id="titulo">Tu web ya está lista.</span> Falta publicarla.</h1>
+    <p><span id="saludo">Ya</span> has visto cómo queda. Activa la cuota y la publicamos en 5 días laborables como máximo.</p>
+    <img id="foto" width="664" height="1364" alt="Así se ve tu web en el móvil" hidden>
+  </div></div></div>
+
+  <div class="ancho cuerpo">
+    <section class="tarjeta" id="cuota" aria-labelledby="plan">
+      <h2 id="plan" style="font-size:1.35rem"></h2>
+      <p class="cifra"><span data-base></span> €<small> /mes + IVA</small></p>
+      <ul id="incluye"></ul>
+      <label class="extra" id="extra"><input type="checkbox" id="agente"><span><b>Añadir el agente IA por 30 € más al mes</b>Contesta a tus clientes las 24 horas y les deja hecha la reserva, también cuando has cerrado.</span></label>
+      <dl class="cuenta">
+        <div><dt>Diseño de tu web</dt><dd>0,00 €</dd></div>
+        <div><dt>Primer mes</dt><dd><span data-base></span>,00 €</dd></div>
+        <div><dt>IVA (21 %)</dt><dd data-iva></dd></div>
+        <div aria-live="polite"><dt>Hoy pagas</dt><dd data-total></dd></div>
+      </dl>
+      <a class="boton" data-pagar>Publicar mi web</a>
+      <div class="medios" aria-label="Formas de pago"><span>Apple Pay</span><span>Google Pay</span><span>Tarjeta</span></div>
+      <p class="letra">El pago se hace en la página segura de Stripe y se renueva solo cada mes. <b>Permanencia de 6 meses:</b> si te vas antes, se pagan los meses que falten. <a href="/condiciones.html">Ver condiciones</a></p>
+    </section>
+
+    <div class="resto">
+      <section>
+        <h2>Qué pasa ahora</h2>
+        <ol class="pasos">
+          <li><b>Hoy</b><span>Activas la cuota. Te lleva un par de minutos.</span></li>
+          <li><b>Después</b><span>Te escribimos por WhatsApp y preparamos la publicación. No tienes que tocar nada.</span></li>
+          <li><b>En 5 días laborables como máximo</b><span>Tu web está publicada y tus clientes pueden reservar.</span></li>
+          <li><b>Cada vez que cambie algo</b><span>Nos mandas el precio, la foto o el horario por WhatsApp. Lo tienes hecho en 1 día laborable, sin límite de cambios.</span></li>
+        </ol>
+      </section>
+
+      <section class="promesa">
+        <h2>Si fallamos nosotros, te vas sin pagar más</h2>
+        <p>Si incumplimos de forma grave lo que hemos acordado y no lo arreglamos en 10 días laborables, te vas sin pagar los meses que falten.</p>
+      </section>
+
+      <section>
+        <h2>Te atiende una persona</h2>
+        <p class="suave" style="margin-top:12px">De lunes a viernes, de 10:00 a 19:00, por WhatsApp. Antes de publicar y también después.</p>
+        <a class="wa" href="https://wa.me/34635781624?text=Hola%2C%20tengo%20una%20duda%20antes%20de%20publicar%20mi%20web">Pregunta lo que quieras antes de activar</a>
+      </section>
+
+      <section>
+        <h2>Antes de activar</h2>
+        <div class="preguntas">
+          <details><summary>¿Cómo se cobra?</summary><p>Se cobra hoy el primer mes y después uno cada mes, de forma automática, con la forma de pago que elijas.</p></details>
+          <details><summary>¿La web y el dominio son míos?</summary><p>El dominio es tuyo desde el principio. La web pasa a ser tuya al cumplir los 6 meses.</p></details>
+          <details><summary>¿Y si me quiero ir?</summary><p>A partir de los 6 meses te vas cuando quieras y te llevas la web y el dominio. Si te vas antes, pagas los meses que falten y también te los llevas.</p></details>
+          <details><summary>¿Quién guarda mis datos de pago?</summary><p>Stripe, la empresa que gestiona los cobros. Nosotros no vemos ni guardamos el número completo de tu tarjeta.</p></details>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div class="fija" id="fija" hidden><div><b><span data-total></span></b><small>al mes, IVA incluido</small></div><a class="boton" data-pagar>Publicar mi web</a></div>
+</main>
+
+<main class="ancho fin" id="listo" tabindex="-1" hidden>
+  <h1>Listo. Nos ponemos con tu web.</h1>
+  <p>Hemos recibido tu alta. Esto es lo que viene ahora:</p>
+  <ol class="pasos">
+    <li><b>Hoy</b><span>Te llega la confirmación al correo que has puesto al pagar.</span></li>
+    <li><b>Después</b><span>Te escribimos por WhatsApp con la copia de las condiciones.</span></li>
+    <li><b>En 5 días laborables como máximo</b><span>Tu web está publicada. Te mandamos el enlace para que lo compartas.</span></li>
+  </ol>
+  <a class="wa" href="https://wa.me/34635781624?text=Hola%2C%20acabo%20de%20activar%20mi%20web">Escríbenos por WhatsApp</a>
+</main>
+
+<footer><div class="ancho"><span>© 2026 Tuned Growth</span><span><a href="/condiciones.html">Condiciones</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a></span></div></footer>
+<script>
+{
+  // Enlaces reales de Stripe (cuenta TOLNIRA GLOBAL NEXUS SL)
+  const PLANES = {
+    69: { nombre: "Tu web", iva: "14,49 €", total: "83,49 €", pago: "https://buy.stripe.com/9B6fZj64I9Jx7C1aDbd7q00?locale=es",
+      incluye: ["Tu web publicada, con tus fotos y tus precios", "Reservas online a cualquier hora", "Cambios de precios, fotos y horarios, sin límite", "Soporte por WhatsApp con una persona"] },
+    99: { nombre: "Tu web con agente IA", iva: "20,79 €", total: "119,79 €", pago: "https://buy.stripe.com/28E6oJ64I1d1f4tdPnd7q01?locale=es",
+      incluye: ["Tu web publicada, con reservas online", "Un agente que contesta las 24 horas y deja hecha la reserva", "Cambios de precios, fotos y horarios, sin límite", "Soporte por WhatsApp con una persona"] },
+  };
+  const $ = (s) => document.querySelector(s), todos = (s, f) => document.querySelectorAll(s).forEach(f);
+  const caja = $("#agente");
+  function pintar() {
+    const base = caja.checked ? 99 : 69, p = PLANES[base];
+    $("#plan").textContent = p.nombre;
+    $("#incluye").replaceChildren(...p.incluye.map((t) => Object.assign(document.createElement("li"), { textContent: t })));
+    todos("[data-base]", (e) => e.textContent = base);
+    todos("[data-iva]", (e) => e.textContent = p.iva);
+    todos("[data-total]", (e) => e.textContent = p.total);
+    todos("[data-pagar]", (e) => e.href = p.pago);
+  }
+  function abrir() {
+    const d = new URLSearchParams(location.hash.slice(1)), limpio = (k) => (d.get(k) || "").trim().slice(0, 40);
+    const fin = d.has("listo") || new URLSearchParams(location.search).has("listo");
+    $("#oferta").hidden = fin; $("#listo").hidden = !fin;
+    $("#titulo").textContent = limpio("negocio") ? `La web de ${limpio("negocio")} está lista.` : "Tu web ya está lista.";
+    $("#saludo").textContent = limpio("nombre") ? `${limpio("nombre")}, ya` : "Ya";
+    const foto = /^[a-z0-9-]+$/.test(d.get("foto") || "") ? d.get("foto") : "";
+    $("#foto").hidden = !foto;
+    if (foto) $("#foto").src = `img/${foto}.webp`;
+    caja.checked = d.get("plan") === "99";
+    $("#extra").hidden = caja.checked;
+    pintar();
+  }
+  caja.addEventListener("change", pintar);
+  addEventListener("hashchange", abrir);
+  abrir();
+  // En el móvil, el botón acompaña cuando la tarjeta del precio no se ve
+  new IntersectionObserver(([e]) => { $("#fija").hidden = e.isIntersecting; }).observe($("#cuota"));
+}
+</script>
+</body>
+</html>
