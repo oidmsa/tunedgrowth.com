@@ -42,9 +42,6 @@
   .tarjeta ul { list-style: none; padding: 0; margin-top: 16px; display: grid; gap: 8px; }
   .tarjeta li { position: relative; padding-left: 28px; line-height: 1.45; }
   .tarjeta li::before { content: ""; position: absolute; left: 3px; top: .32em; width: 14px; height: 7px; border: solid var(--naranja); border-width: 0 0 2.5px 2.5px; transform: rotate(-45deg); }
-  .extra { display: flex; gap: 13px; align-items: flex-start; margin-top: 18px; padding: 15px; border: 1.5px dashed var(--naranja); border-radius: 10px; background: #fdf1ec; cursor: pointer; line-height: 1.4; font-size: .98rem; }
-  .extra input { width: 24px; height: 24px; flex: none; margin: 0; accent-color: var(--naranja); }
-  .extra b { display: block; font-weight: 600; }
   dl.cuenta { margin-top: 18px; border-top: 1px solid var(--linea); padding-top: 10px; }
   .cuenta div { display: flex; justify-content: space-between; gap: 14px; padding: 4px 0; color: var(--suave); }
   .cuenta dd { font-variant-numeric: tabular-nums; }
@@ -112,12 +109,11 @@
       <h2 id="plan" style="font-size:1.35rem"></h2>
       <p class="cifra"><span data-base></span> €<small> /mes + IVA</small></p>
       <ul id="incluye"></ul>
-      <label class="extra" id="extra"><input type="checkbox" id="agente"><span><b>Añadir el agente IA por 30 € más al mes</b>Contesta a tus clientes las 24 horas y les deja hecha la reserva, también cuando has cerrado.</span></label>
       <dl class="cuenta">
         <div><dt>Diseño de tu web</dt><dd>0,00 €</dd></div>
         <div><dt>Primer mes</dt><dd><span data-base></span>,00 €</dd></div>
         <div><dt>IVA (21 %)</dt><dd data-iva></dd></div>
-        <div aria-live="polite"><dt>Hoy pagas</dt><dd data-total></dd></div>
+        <div><dt>Hoy pagas</dt><dd data-total></dd></div>
       </dl>
       <a class="boton" data-pagar>Publicar mi web</a>
       <div class="medios" aria-label="Formas de pago"><span>Apple Pay</span><span>Google Pay</span><span>Tarjeta</span></div>
@@ -182,9 +178,8 @@
       incluye: ["Tu web publicada, con reservas online", "Un agente que contesta las 24 horas y deja hecha la reserva", "Cambios de precios, fotos y horarios, sin límite", "Soporte por WhatsApp con una persona"] },
   };
   const $ = (s) => document.querySelector(s), todos = (s, f) => document.querySelectorAll(s).forEach(f);
-  const caja = $("#agente");
-  function pintar() {
-    const base = caja.checked ? 99 : 69, p = PLANES[base];
+  function pintar(base) {
+    const p = PLANES[base];
     $("#plan").textContent = p.nombre;
     $("#incluye").replaceChildren(...p.incluye.map((t) => Object.assign(document.createElement("li"), { textContent: t })));
     todos("[data-base]", (e) => e.textContent = base);
@@ -201,11 +196,8 @@
     const foto = /^[a-z0-9-]+$/.test(d.get("foto") || "") ? d.get("foto") : "";
     $("#foto").hidden = !foto;
     if (foto) $("#foto").src = `img/${foto}.webp`;
-    caja.checked = d.get("plan") === "99";
-    $("#extra").hidden = caja.checked;
-    pintar();
+    pintar(d.get("plan") === "99" ? 99 : 69);
   }
-  caja.addEventListener("change", pintar);
   addEventListener("hashchange", abrir);
   abrir();
   // En el móvil, el botón acompaña cuando la tarjeta del precio no se ve
