@@ -79,7 +79,7 @@ form.listo button svg{transform:rotate(-90deg)}
 form button:active{transform:scale(.92)}
 #legal{flex:none;padding:10px 16px calc(12px + env(safe-area-inset-bottom));font-size:13px;line-height:1.4;color:var(--gris)}
 #legal a{color:inherit}
-@media(max-width:520px){#abrir{right:16px;bottom:calc(16px + env(safe-area-inset-bottom))}#panel{left:0;right:0;top:var(--arriba,0);bottom:auto;width:auto;height:var(--alto,100dvh);border-radius:0}}
+@media(max-width:520px){#abrir{right:16px;bottom:calc(16px + env(safe-area-inset-bottom));height:52px;padding:0 17px;gap:0;background:#c93a08}#abrir .barras{color:#fff}#abrir span:last-child{max-width:110px;padding-left:11px;overflow:hidden;white-space:nowrap;line-height:1.3;transition:max-width .5s var(--sale),padding .5s var(--sale),opacity .3s}#abrir.corto span:last-child{max-width:0;padding-left:0;opacity:0}#panel{left:0;right:0;top:var(--arriba,0);bottom:auto;width:auto;height:var(--alto,100dvh);border-radius:0}}
 @media(max-height:560px){h2{font-size:26px;padding-top:4px}h2 em{font-size:30px}.hero p{padding-bottom:16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 `;
@@ -104,7 +104,7 @@ form button:active{transform:scale(.92)}
   const titulo = ["¿Qué", "necesita", "tu"].flatMap((t, n) => [conOrden(h("span", {}, t), n), " "]);
   raiz.append(
     h("style", {}, CSS),
-    h("button", { id: "abrir", type: "button", "aria-haspopup": "dialog" }, barras(), h("span", {}, "Pregúntanos")),
+    h("button", { id: "abrir", type: "button", "aria-haspopup": "dialog", "aria-label": "Pregúntanos" }, barras(), h("span", {}, "Pregúntanos")),
     h("section", { id: "panel", class: "inicio", role: "dialog", "aria-label": "Chat con el asistente", hidden: "" },
       h("header", {},
         h("div", { class: "fila" }, barras(), h("b", {}, "Tuned Growth"), h("small", {}, "Asistente de IA"),
@@ -201,6 +201,10 @@ form button:active{transform:scale(.92)}
   formulario.addEventListener("submit", (e) => { e.preventDefault(); enviar(entrada.value); });
   entrada.addEventListener("input", revisar);
   $("#abrir").addEventListener("click", abrir);
+  // En el móvil, al principio de la página el botón es solo el icono, para no tapar la animación
+  const encoger = () => $("#abrir").classList.toggle("corto", scrollY < 300);
+  addEventListener("scroll", encoger, { passive: true });
+  encoger();
   $("#cerrar").addEventListener("click", cerrar);
   raiz.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrar(); });
   document.body.append(caja);
