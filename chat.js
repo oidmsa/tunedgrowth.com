@@ -117,10 +117,12 @@ form button:active{transform:scale(.92)}
       h("form", {},
         h("input", { "aria-label": "Tu mensaje", placeholder: "Escribe tu pregunta", autocomplete: "off", maxlength: "600", enterkeyhint: "send" }),
         h("button", { "aria-label": "Enviar" }, icono(FLECHA))),
-      h("p", { id: "legal" }, "Responde una IA y puede equivocarse. Si dejas tu teléfono, lo usamos para contactarte. ",
+      h("p", { id: "legal" }, "Responde una IA y puede equivocarse. Guardamos el chat para mejorarlo, quitando nombres y teléfonos. No escribas datos de salud ni otros datos delicados. Si dejas tu teléfono, te contactamos. ",
         h("a", { href: "/privacidad.html", target: "_blank" }, "Privacidad"))));
   const $ = (s) => raiz.querySelector(s), panel = $("#panel"), hilo = $("#hilo"), entrada = $("input"), formulario = $("form");
   const mensajes = [];
+  // Une las preguntas de una misma charla. Solo vive en esta página: no se guarda nada en el navegador.
+  const conversacion = crypto.randomUUID();
   let avisado = false, ocupado = false;
 
   const bajar = () => hilo.scrollTo({ top: hilo.scrollHeight, behavior: quieto.matches ? "auto" : "smooth" });
@@ -155,7 +157,7 @@ form button:active{transform:scale(.92)}
     const b = poner(h("div", { class: "m ia" }, barras("suena"), h("span", { style: "position:absolute;opacity:0" }, "Escribiendo")));
     mensajes.push({ role: "user", content: texto });
     try {
-      const res = await fetch("/api/asistente", { method: "POST", headers: { "content-type": "application/json" }, signal: AbortSignal.timeout(40000), body: JSON.stringify({ mensajes: mensajes.slice(-29), avisado }) });
+      const res = await fetch("/api/asistente", { method: "POST", headers: { "content-type": "application/json" }, signal: AbortSignal.timeout(40000), body: JSON.stringify({ mensajes: mensajes.slice(-29), avisado, conversacion }) });
       const r = await res.json();
       if (!res.ok) throw r.error;
       escribir(b, r.texto); mensajes.push({ role: "assistant", content: r.texto });
