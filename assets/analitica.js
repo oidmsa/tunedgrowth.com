@@ -71,7 +71,10 @@ function aviso() {
   dialog#tg-cookies::backdrop{background:rgba(20,13,10,.72)}
   dialog#tg-cookies .t{font-size:21px;line-height:1.2;margin-bottom:10px}
   dialog#tg-cookies a,dialog#tg-cookies .conf{color:#171310}
-  dialog#tg-cookies .si,dialog#tg-cookies .no{background:#171310;color:#f3f0e9;border-color:#171310}
+  dialog#tg-cookies .b{grid-template-columns:1fr}
+  dialog#tg-cookies .si,dialog#tg-cookies .no{min-height:52px;font-size:16px;border-color:#171310}
+  dialog#tg-cookies .si{background:#c8452b;color:#fff;border-color:#c8452b}
+  dialog#tg-cookies .no{background:#fff;color:#171310}
   dialog#tg-cookies .conf[aria-expanded=true]{border-color:#171310}`;
   document.head.appendChild(css);
   // <html data-cookies="centrado">: ventana que pide elegir antes de seguir
@@ -80,8 +83,8 @@ function aviso() {
   d.id = "tg-cookies";
   if (!centrado) d.setAttribute("role", "dialog");
   d.setAttribute("aria-label", "Preferencias de cookies");
-  d.innerHTML = `<p class="t">${centrado ? "Antes de empezar, ¿nos dejas usar cookies?" : "¿Nos dejas usar cookies?"}</p>
-    <p>Con las nuestras y las de PostHog, Google y Meta vemos cómo se usa la web, con grabación anónima de la navegación, y medimos y mostramos nuestros anuncios. Si rechazas, solo contamos visitas de forma anónima. <a href="/cookies.html">Más información</a></p>
+  d.innerHTML = `<p class="t">¿${centrado ? "Podemos" : "Nos dejas"} usar cookies?</p>
+    <p>${centrado ? `Nos ayudan a saber qué anuncios funcionan y a mejorar esta página. Son nuestras y de PostHog, Google y Meta, que mide y muestra nuestros anuncios. Incluyen una grabación anónima de la navegación.</p><p>Tú decides, y puedes cambiarlo cuando quieras. <a href="/cookies.html">Política de cookies</a>` : `Con las nuestras y las de PostHog, Google y Meta vemos cómo se usa la web, con grabación anónima de la navegación, y medimos y mostramos nuestros anuncios. Si rechazas, solo contamos visitas de forma anónima. <a href="/cookies.html">Más información</a>`}</p>
     <div class="tipos" hidden><label><input type="checkbox" name="analitica"><span><b>Analítica</b>: PostHog y Google Analytics</span></label>
     <label><input type="checkbox" name="publicidad"><span><b>Publicidad</b>: medir y mostrar nuestros anuncios en Facebook e Instagram</span></label></div>
     <div class="b"><button class="si" type="button">Aceptar</button><button class="no" type="button">Rechazar</button><button class="conf" type="button" aria-expanded="false">Configurar</button></div>`;
