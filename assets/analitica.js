@@ -22,7 +22,10 @@ const google = (c) => ({
   ad_user_data: c.publicidad ? "granted" : "denied",
   ad_personalization: c.publicidad ? "granted" : "denied",
 });
-const avisarGTM = ({ analitica, publicidad }) => dataLayer.push({ event: "consentimiento", analitica, publicidad });
+const avisarGTM = ({ analitica, publicidad }) => {
+  dataLayer.push({ event: "consentimiento", analitica, publicidad });
+  window.dispatchEvent(new CustomEvent("tg-consentimiento", { detail: { analitica, publicidad } }));
+};
 
 function borrarCookies(patron) {
   document.cookie.split(";").map((c) => c.split("=")[0].trim()).filter((n) => patron.test(n)).forEach((n) => {
@@ -68,6 +71,7 @@ function aviso() {
   }
   dialog#tg-cookies{inset:0;margin:auto;width:calc(100% - 32px);height:fit-content;max-height:calc(100dvh - 32px);overflow:auto;border:0;border-radius:14px;
     background:#f3f0e9;color:#171310;padding:22px 20px 16px;font-size:15px;visibility:visible!important}
+  dialog#tg-cookies:focus{outline:0}
   dialog#tg-cookies::backdrop{background:rgba(20,13,10,.72)}
   dialog#tg-cookies .t{font-size:21px;line-height:1.2;margin-bottom:10px}
   dialog#tg-cookies a,dialog#tg-cookies .conf{color:#171310}
@@ -101,7 +105,9 @@ function aviso() {
   if (centrado) {
     // Escape mantiene lo que hubiera; si aún no ha elegido, equivale a rechazar
     d.addEventListener("cancel", (ev) => { ev.preventDefault(); cerrar(c.analitica, c.publicidad); });
+    d.tabIndex = -1;
     d.showModal();
+    d.focus(); // a la ventana, no al primer enlace
   }
 }
 
@@ -116,3 +122,4 @@ if (!actual.decidido) aviso();
 
 // Para reabrir el aviso desde un enlace: <a href="#" onclick="tgCookies();return false">
 window.tgCookies = aviso;
+window.tgAceptarPublicidad = () => decidir(leer().analitica, true);

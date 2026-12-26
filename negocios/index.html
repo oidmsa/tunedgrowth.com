@@ -48,6 +48,19 @@
   form, .hecho { background: var(--papel); color: var(--tinta); border-radius: 14px; padding: 22px 20px 20px; margin-top: 22px; }
   form h2, .hecho h2 { font-size: 1.62rem; }
   form > p { color: var(--suave); font-size: .97rem; margin-top: 6px; }
+  /* Sin cookies de publicidad, en lugar del formulario: aceptarlas o pedir lo mismo por WhatsApp o email */
+  .eleccion { background: var(--papel); color: var(--tinta); border-radius: 14px; padding: 22px 20px 12px; margin-top: 22px; }
+  .eleccion h2 { font-size: 1.62rem; }
+  .eleccion > p { color: var(--suave); font-size: .97rem; margin-top: 6px; }
+  .via { background: #fff; border: 1px solid var(--linea); border-radius: 10px; padding: 16px; margin-top: 14px; }
+  .via h3 { font-size: 1.15rem; }
+  .via p { color: var(--suave); font-size: .97rem; margin: 6px 0 14px; }
+  .eleccion .boton { width: 100%; background: var(--tinta); padding-inline: 12px; }
+  .eleccion .boton:hover { background: #3a322c; }
+  .eleccion .otras { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .92rem; }
+  .eleccion .otras a, .eleccion .otras button { min-height: 44px; display: inline-flex; align-items: center; padding: 0; border: 0; background: none; color: var(--tinta); font: inherit; text-decoration: underline; cursor: pointer; }
+  .o-wa { margin-top: 8px; text-align: center; }
+  .o-wa a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-underline-offset: 4px; }
   .campo { margin-top: 13px; }
   label { display: block; font-weight: 600; font-size: .95rem; margin-bottom: 6px; }
   label small { font-weight: 400; font-size: .9rem; color: var(--suave); }
@@ -198,7 +211,8 @@
     .cima { grid-column: 1 / -1; }
     .texto, .zona-form { align-self: center; }
     h1 { margin-top: 0; }
-    form, .hecho { margin-top: 0; padding: 30px; }
+    form, .hecho, .eleccion { margin-top: 0; padding: 30px; }
+    .eleccion { padding-bottom: 18px; }
     .moviles { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 270px)); justify-content: space-between; overflow: visible; margin-inline: 0; padding-inline: 0; }
     .pasos ol { grid-template-columns: repeat(3, 1fr); gap: 44px; }
     .pasos li { grid-template-columns: 1fr; gap: 18px; align-content: start; }
@@ -237,6 +251,21 @@
       <p class="oferta con-agente"><b>Promoción de Navidad:</b> diseñamos gratis tu web con agente IA. Responde a tus clientes y les deja hecha la reserva cuando tú no puedes. La ves antes de decidir y, si te la quedas, son <b>99&nbsp;€/mes&nbsp;+&nbsp;IVA</b>.</p>
     </div>
     <div class="zona-form" id="pedir">
+      <div class="eleccion" hidden>
+        <h2>Elige cómo pedir tu web gratis</h2>
+        <p>La oferta es la misma en los dos casos.</p>
+        <div class="via">
+          <h3>Con el formulario</h3>
+          <p>Usa cookies de Meta para medir y mostrar nuestros anuncios. <a href="/cookies.html">Más información</a></p>
+          <button class="boton" type="button" id="con-cookies">Aceptar y continuar</button>
+        </div>
+        <div class="via">
+          <h3>Por WhatsApp</h3>
+          <p>Sin cookies de publicidad en esta web.</p>
+          <a class="boton" data-via="whatsapp" href="https://wa.me/34635781624?text=Hola%2C%20quiero%20la%20web%20gratuita%20para%20mi%20negocio">Escribir por WhatsApp</a>
+        </div>
+        <p class="otras"><a data-via="email" href="mailto:hola@tunedgrowth.com?subject=Quiero%20la%20web%20gratuita">Prefiero pedirla por email</a><button type="button" id="configurar">Configurar cookies</button></p>
+      </div>
       <form action="/api/contacto" method="POST" novalidate>
         <div class="avance" hidden><button type="button" class="atras" aria-label="Volver a la pregunta anterior" hidden>←</button><div class="barra"><i></i></div><span aria-live="polite"></span></div>
         <fieldset class="paso">
@@ -292,6 +321,7 @@
         <p style="margin-top:12px">Te escribimos por WhatsApp en menos de un día laborable para preparar tu web.</p>
         <p style="margin-top:12px">Para adelantar, ten a mano tres o cuatro fotos de tu negocio y tu lista de precios.</p>
       </div>
+      <p class="o-wa"><a href="https://wa.me/34635781624?text=Hola%2C%20quiero%20la%20web%20gratuita%20para%20mi%20negocio">O escríbenos por WhatsApp</a></p>
     </div>
   </div>
 </header>
@@ -600,15 +630,33 @@
       if (!r.ok || !(await r.json()).success) throw new Error(r.status);
       (window.dataLayer = window.dataLayer || []).push({ event: "peticion_web_peluqueria" });
       document.getElementById("quien").textContent = form.nombre.value.trim().split(" ")[0];
-      form.hidden = true; hecho.hidden = false; hecho.focus();
+      form.hidden = oWa.hidden = true; hecho.hidden = false; hecho.focus();
     } catch {
       fallo.hidden = false; b.disabled = false; b.textContent = texto;
     }
   });
+  // Con cookies de publicidad, el formulario; sin ellas, aceptarlas o pedir lo mismo por WhatsApp o email.
+  // Si analitica.js no carga, el formulario se abre igual
+  const eleccion = document.querySelector(".eleccion"), oWa = document.querySelector(".o-wa");
+  const verForm = (si) => { if (!hecho.hidden) return; form.hidden = oWa.hidden = !si; eleccion.hidden = si; };
+  const anotar = (via) => window.posthog && posthog.capture("eleccion_contacto", { via });
+  let guardado = null;
+  try { guardado = localStorage.getItem("tg_cookies"); } catch { /* sin almacenamiento */ }
+  verForm(guardado === "todo" || guardado === "publicidad");
+  addEventListener("tg-consentimiento", (ev) => verForm(ev.detail.publicidad));
+  document.getElementById("con-cookies").addEventListener("click", () => {
+    anotar("formulario");
+    window.tgAceptarPublicidad && tgAceptarPublicidad();
+    verForm(true);
+    pasos[0].querySelector("input").focus({ preventScroll: true });
+    if (form.getBoundingClientRect().top < 0) form.scrollIntoView({ block: "start" });
+  });
+  eleccion.querySelectorAll("[data-via]").forEach((a) => a.addEventListener("click", () => anotar(a.dataset.via)));
+  document.getElementById("configurar").addEventListener("click", () => window.tgCookies && tgCookies());
   // El formulario sigue abierto hasta que Antonio diga; pasado el plazo solo deja de anunciarse la fecha
   if (Date.now() >= Date.parse("2027-01-07T00:00:00+01:00")) document.getElementById("plazo").textContent = "Para negocios de toda España.";
 </script>
-<script type="module" src="/assets/analitica.js?v=4"></script>
+<script type="module" src="/assets/analitica.js?v=5"></script>
 <script src="/chat.js?v=4" defer></script>
 </body>
 </html>
