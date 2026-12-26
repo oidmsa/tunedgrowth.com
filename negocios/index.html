@@ -144,18 +144,39 @@
   .plan .cifra { font: 800 clamp(3.2rem, 13vw, 4.6rem)/1 var(--t); letter-spacing: -.05em; margin: 20px 0 22px; }
   .plan .cifra small { font-size: .32em; letter-spacing: -.02em; margin-left: .3em; }
   .plan .boton { width: 100%; padding-inline: 14px; text-align: center; }
-  .plan .incluye { font-weight: 600; margin-top: 26px; }
-  .plan ul { list-style: none; padding: 0; margin-top: 6px; }
-  .plan li { display: flex; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--linea); }
-  .plan li:last-child { border-bottom: 0; }
+  .plan .incluye { font-weight: 600; margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--linea); }
+  .plan-agente .incluye { border-color: #3a2c25; }
+  .plan-agente li:nth-last-child(-n+3) { font-weight: 600; }
+  .plan ul { list-style: none; padding: 0; margin-top: 10px; }
+  .plan li { display: flex; gap: 12px; padding: 5px 0; line-height: 1.45; }
   .plan li::before { content: ""; flex: none; width: 7px; height: 13px; margin: 4px 3px 0; border: solid #235347; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
   .plan-agente { background: var(--noche); border-color: var(--noche); color: #fff; }
   .plan-agente .para { color: #e9d9cb; }
-  .plan-agente li { border-color: #3a2c25; }
   .plan-agente li::before { border-color: #f08a6c; }
   .condiciones { list-style: none; padding: 0; margin-top: 30px; display: grid; gap: 18px; color: var(--suave); }
   .condiciones b { display: block; color: var(--tinta); font-weight: 600; }
-  .preguntas { margin-top: clamp(56px, 8vw, 88px); }
+  .preguntas { margin-top: 0; }
+
+  /* Todo va en la cuota: las líneas se encienden al bajar */
+  .cuota { background: var(--noche); color: #fff; overflow: hidden; }
+  .cuota ul { list-style: none; padding: 0; margin-top: 34px; }
+  .cuota li { display: flex; align-items: baseline; gap: .6em; font: 700 clamp(1.4rem, 6.4vw, 2.7rem)/1.2 var(--t); letter-spacing: -.025em; padding: .24em 0; transition: opacity .45s ease-out; }
+  .cuota li::before { content: ""; flex: none; width: .5em; height: .27em; border: solid #f08a6c; border-width: 0 0 .1em .1em; transform: translateY(-.28em) rotate(-45deg); }
+  .cuota .apagada { opacity: .28; }
+  .cuota p { color: #e9d9cb; margin-top: 30px; max-width: 34em; }
+  .cuota figure { height: 400px; margin-top: 60px; }
+  .telefono { width: 290px; margin: 0 auto; transform: rotate(9deg); background: #fff; color: var(--tinta); border: 9px solid #2b211b; border-radius: 44px; padding: 18px 16px 60px; box-shadow: 0 30px 80px #0009; }
+  .cuota .telefono p { color: var(--suave); margin: 0; font-size: .92rem; }
+  .cuota .telefono .busca { border: 1px solid var(--linea); border-radius: 30px; padding: 9px 16px; color: var(--tinta); }
+  .telefono img { width: 100%; height: 150px; object-fit: cover; border-radius: 14px; margin: 14px 0; }
+  .telefono h3 { font-size: 1.5rem; }
+  .cuota .telefono .acciones { display: flex; gap: 6px; margin: 14px 0; }
+  .acciones span { flex: auto; text-align: center; font-weight: 600; font-size: .82rem; white-space: nowrap; padding: 9px 8px; border-radius: 20px; background: #f3e4dc; color: var(--naranja-osc); }
+  .acciones span:first-child { background: var(--naranja); color: #fff; }
+  .telefono dl { font-size: .9rem; }
+  .telefono dl div { padding: 10px 0; border-top: 1px solid var(--linea); }
+  .telefono dt { font-weight: 600; }
+  .telefono dd { margin: 0; color: var(--suave); }
   details { border-bottom: 1px solid var(--linea); }
   details:first-of-type { border-top: 1px solid var(--linea); margin-top: 26px; }
   summary { cursor: pointer; font-weight: 600; font-size: 1.08rem; padding: 18px 34px 18px 0; position: relative; list-style: none; }
@@ -185,15 +206,19 @@
     .planes { grid-template-columns: 1fr 1fr; gap: 24px; }
     .plan { padding: 34px 32px 26px; }
     .condiciones { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .cuota .ancho { display: grid; grid-template-columns: 1.45fr 1fr; gap: 40px; align-items: center; }
+    .cuota figure { height: auto; margin: -40px 0; }
+    .telefono { width: 340px; transform: rotate(12deg); }
+    .telefono img { height: 190px; }
     .preguntas { display: grid; grid-template-columns: 1fr 1.6fr; column-gap: 60px; }
     .preguntas details:first-of-type { margin-top: 0; }
-    .preguntas h2 { grid-row: 1 / 12; }
+    .preguntas h2 { grid-row: 1 / 13; }
     .preguntas details { grid-column: 2; }
     .agente .ancho { display: grid; grid-template-columns: 1fr 440px; gap: 80px; align-items: center; }
     .chat { margin-top: 0; padding: 26px; }
   }
   /* En móvil el aviso de cookies va al final: fijo tapaba la primera pregunta. Hasta decidir solo se mide sin cookies */
-  @media (max-width: 899px) { .preguntas { margin-top: 64px; } }
+  @media (max-width: 899px) { .dudas { padding-bottom: 64px; } }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
 </head>
@@ -347,6 +372,14 @@
             <li>Reservas online a cualquier hora</li>
             <li>Cambios de precios, fotos y horarios, sin límite</li>
             <li>Soporte por WhatsApp con una persona</li>
+            <li>Dominio con el nombre de tu negocio</li>
+            <li>Alojamiento</li>
+            <li>Conexión segura</li>
+            <li>Copias de seguridad</li>
+            <li>Diseño para móvil y ordenador</li>
+            <li>Alta de tu web en Google</li>
+            <li>Ficha de Google preparada</li>
+            <li>Textos con tus servicios y tu ciudad</li>
           </ul>
         </div>
         <div class="plan plan-agente">
@@ -354,12 +387,23 @@
           <p class="para">Para contestar también cuando no puedes atender.</p>
           <p class="cifra">99 €<small>/mes + IVA</small></p>
           <a class="boton" href="#pedir" data-elige="agente">Quiero la web con agente</a>
-          <p class="incluye">Todo lo de la web y, además</p>
+          <p class="incluye">Incluye todo lo de la web y el agente</p>
           <ul>
+            <li>Tu web publicada, con tus fotos y tus precios</li>
+            <li>Reservas online a cualquier hora</li>
+            <li>Cambios de precios, fotos y horarios, sin límite</li>
+            <li>Soporte por WhatsApp con una persona</li>
+            <li>Dominio con el nombre de tu negocio</li>
+            <li>Alojamiento</li>
+            <li>Conexión segura</li>
+            <li>Copias de seguridad</li>
+            <li>Diseño para móvil y ordenador</li>
+            <li>Alta de tu web en Google</li>
+            <li>Ficha de Google preparada</li>
+            <li>Textos con tus servicios y tu ciudad</li>
             <li>Un agente que contesta en tu web las 24 horas</li>
             <li>Responde con tus precios, tus servicios y tu horario</li>
             <li>Deja hecha la reserva, sin que cojas el teléfono</li>
-            <li>Soporte por WhatsApp con una persona</li>
           </ul>
         </div>
       </div>
@@ -368,6 +412,39 @@
         <li><b>6 meses de permanencia</b>Después te vas cuando quieras.</li>
         <li><b>La web y el dominio, tuyos</b>Te los llevas pasados los 6 meses.</li>
       </ul>
+    </div>
+  </section>
+
+  <section class="seccion cuota">
+    <div class="ancho">
+      <div>
+        <h2>Todo va en la cuota</h2>
+        <ul>
+          <li>Dominio y alojamiento</li>
+          <li>Copias de seguridad</li>
+          <li>Alta en Google</li>
+          <li>Ficha de Google preparada</li>
+          <li>Textos para buscadores</li>
+          <li>Cambios sin límite</li>
+          <li>Soporte con una persona</li>
+        </ul>
+        <p>Preparamos tu ficha de Google con tu horario, tus fotos y el enlace a tu web. Tú solo confirmas que el negocio es tuyo. En qué puesto sales lo decide Google.</p>
+      </div>
+      <figure aria-label="Ejemplo de ficha de un negocio en un buscador">
+        <div class="telefono" aria-hidden="true">
+          <p class="busca">floristería en Valencia</p>
+          <img src="img/interior.webp" alt="" loading="lazy">
+          <h3>Flores Olmo</h3>
+          <p class="tipo">Floristería en Valencia</p>
+          <p class="acciones"><span>Web</span><span>Llamar</span><span>Cómo llegar</span></p>
+          <dl><div><dt>Horario</dt><dd>De 10:00 a 20:00</dd></div><div><dt>Reservas</dt><dd>En su web, a cualquier hora</dd></div></dl>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="seccion dudas">
+    <div class="ancho">
       <div class="preguntas">
         <h2>Preguntas</h2>
         <details><summary>¿Por qué el diseño es gratis?</summary><p>Porque ganamos con la cuota mensual. Si la web no te convence, no te la quedas y nosotros no cobramos. Por eso la hacemos bien desde el principio.</p></details>
@@ -377,6 +454,7 @@
         <details><summary>Si me voy, ¿me quedo con la web y el dominio?</summary><p>Sí. Pasados los 6 meses de permanencia, te llevas los dos.</p></details>
         <details><summary>¿Cuándo estará lista?</summary><p>Ves el diseño en 3 días laborables como máximo, desde que nos mandas tus fotos y precios. Cuando le das el visto bueno, la publicamos en 5 días laborables como máximo.</p></details>
         <details><summary>¿Cuántos cambios puedo pedir?</summary><p>Los que necesites. Los cambios de precios, fotos y horarios van incluidos en la cuota y no tienen límite.</p></details>
+        <details><summary>¿Voy a salir el primero en Google?</summary><p>Nadie puede prometértelo, porque el orden lo decide Google. Sí dejamos tu web dada de alta y tu ficha preparada para que puedan encontrarte.</p></details>
         <details><summary>Ya tengo Instagram. ¿Necesito una web?</summary><p>Instagram enseña tus trabajos a quien ya te sigue. La web responde a quien busca un negocio como el tuyo en Google: dónde estás, cuánto cuesta y cuándo abres.</p></details>
         <details><summary>¿Y si ya tengo una web?</summary><p>También puedes pedirla. Ponla en el formulario y te enseñamos cómo quedaría la nueva.</p></details>
       </div>
@@ -425,6 +503,11 @@
   elegir(raiz.dataset.plan);
   document.querySelectorAll("[data-elige]").forEach((a) => a.addEventListener("click", () => elegir(a.dataset.elige)));
   if (raiz.dataset.plan === "agente") document.querySelector(".ejemplo").before(document.querySelector(".agente"));
+  // Sin JavaScript o con el movimiento reducido, las líneas salen todas encendidas
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const luz = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("apagada", !e.isIntersecting && e.boundingClientRect.top > 0)), { rootMargin: "0px 0px -32% 0px" });
+    document.querySelectorAll(".cuota li").forEach((l) => luz.observe(l));
+  }
   const obligatorios = [...form.querySelectorAll("[required]")];
 
   // Preguntas de una en una
