@@ -65,13 +65,22 @@ function aviso() {
     #tg-cookies{transition:visibility 0s .5s;left:0;right:0;bottom:0;max-width:none;border-radius:12px 12px 0 0;padding:16px 16px calc(10px + env(safe-area-inset-bottom));font-size:13px;line-height:1.45}
     /* No tapa el formulario mientras se escribe; vuelve con retraso para no robar el toque en "Enviar" */
     body:has(form :is(textarea,input:not([type=radio],[type=checkbox])):focus) #tg-cookies{visibility:hidden;transition:none}
-  }`;
+  }
+  dialog#tg-cookies{inset:0;margin:auto;width:calc(100% - 32px);height:fit-content;max-height:calc(100dvh - 32px);overflow:auto;border:0;border-radius:14px;
+    background:#f3f0e9;color:#171310;padding:22px 20px 16px;font-size:15px;visibility:visible!important}
+  dialog#tg-cookies::backdrop{background:rgba(20,13,10,.72)}
+  dialog#tg-cookies .t{font-size:21px;line-height:1.2;margin-bottom:10px}
+  dialog#tg-cookies a,dialog#tg-cookies .conf{color:#171310}
+  dialog#tg-cookies .si,dialog#tg-cookies .no{background:#171310;color:#f3f0e9;border-color:#171310}
+  dialog#tg-cookies .conf[aria-expanded=true]{border-color:#171310}`;
   document.head.appendChild(css);
-  const c = leer(), d = document.createElement("div");
+  // <html data-cookies="centrado">: ventana que pide elegir antes de seguir
+  const centrado = document.documentElement.dataset.cookies === "centrado";
+  const c = leer(), d = document.createElement(centrado ? "dialog" : "div");
   d.id = "tg-cookies";
-  d.setAttribute("role", "dialog");
+  if (!centrado) d.setAttribute("role", "dialog");
   d.setAttribute("aria-label", "Preferencias de cookies");
-  d.innerHTML = `<p class="t">¿Nos dejas usar cookies?</p>
+  d.innerHTML = `<p class="t">${centrado ? "Antes de empezar, ¿nos dejas usar cookies?" : "¿Nos dejas usar cookies?"}</p>
     <p>Con las nuestras y las de PostHog, Google y Meta vemos cómo se usa la web, con grabación anónima de la navegación, y medimos y mostramos nuestros anuncios. Si rechazas, solo contamos visitas de forma anónima. <a href="/cookies.html">Más información</a></p>
     <div class="tipos" hidden><label><input type="checkbox" name="analitica"><span><b>Analítica</b>: PostHog y Google Analytics</span></label>
     <label><input type="checkbox" name="publicidad"><span><b>Publicidad</b>: medir y mostrar nuestros anuncios en Facebook e Instagram</span></label></div>
@@ -86,6 +95,11 @@ function aviso() {
     q(".tipos").hidden = false; conf.textContent = "Guardar"; conf.setAttribute("aria-expanded", "true"); a.focus();
   };
   document.body.appendChild(d);
+  if (centrado) {
+    // Escape mantiene lo que hubiera; si aún no ha elegido, equivale a rechazar
+    d.addEventListener("cancel", (ev) => { ev.preventDefault(); cerrar(c.analitica, c.publicidad); });
+    d.showModal();
+  }
 }
 
 const actual = leer();
