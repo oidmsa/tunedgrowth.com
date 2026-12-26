@@ -2,7 +2,7 @@
 Luego en GTM: Administrar > Importar contenedor > Sobrescribir, y publicar."""
 import json
 from pathlib import Path
-GA4, META, POSTHOG = "G-8Q4X7W59Y3", "2704389559996458", "phc_yfgwThxUkoRWU3V7pwACuXFw6AUJvvYqhKtTzSWcUK93"
+GA4, META, POSTHOG = "G-8Q4X7W59Y3", "2704389559996458", "phc_rvPYU9WzaGsPVSTVwQMzdiV333BqZ2pwRGomM2tDfksM"
 IDS = dict(accountId="6263026192", containerId="202908372")
 INICIO = "2147479573"  # activador propio de GTM «Initialization - All Pages»
 t = lambda k, v, tipo="TEMPLATE": dict(type=tipo, key=k, value=v)

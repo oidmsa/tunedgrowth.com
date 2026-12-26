@@ -348,11 +348,8 @@
       fallo.hidden = false; b.disabled = false; b.textContent = texto;
     }
   });
-  // La promoción se cierra de verdad: desde el 7 de enero no se admiten peticiones
-  if (Date.now() >= Date.parse("2027-01-07T00:00:00+01:00")) {
-    document.getElementById("plazo").textContent = "La promoción de Navidad terminó el 6 de enero. Escríbenos a hola@tunedgrowth.com y te contamos la oferta actual.";
-    form.querySelectorAll(".paso, .avance, button, .legal").forEach((e) => { e.hidden = true; });
-  }
+  // El formulario sigue abierto hasta que Antonio diga; pasado el plazo solo deja de anunciarse la fecha
+  if (Date.now() >= Date.parse("2027-01-07T00:00:00+01:00")) document.getElementById("plazo").textContent = "Para peluquerías de toda España.";
 </script>
 <script type="module" src="/assets/analitica.js?v=3"></script>
 </body>
